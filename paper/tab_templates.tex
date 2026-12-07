@@ -1,0 +1,75 @@
+% Syntactic templates (Shaib et al., 2024), word tags only (PUNCT/SYM removed), templates = top-100 POS 6-grams.
+% Generated from analysis/compare_out/pos_templates_words_full.csv; Serbian excluded (Cyrillic, Stanza model is Latin-only).
+% Needs: booktabs.
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}l c ccc c@{}}
+    \toprule
+    & \textsc{En} & \textsc{Nat} & \textsc{Tr} & \textsc{Loc} & \textsc{Nat}${<}$\textsc{Tr} \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{Instructions}} \\
+    CR-POS & 9.20 & \textbf{8.03} & 9.00 & 9.11 & 33/33 \\
+    Templates/token & .163 & \textbf{.076} & .148 & .157 & 33/33 \\
+    Template rate & .87 & \textbf{.55} & .78 & .77 & 33/33 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{Responses}} \\
+    CR-POS & 8.45 & 8.68 & \textbf{8.42} & 8.43 & 0/33 \\
+    Templates/token & .041 & .069 & \textbf{.062} & \textbf{.062} & 6/33 \\
+    Template rate & .96 & \textbf{.90} & .92 & .92 & 27/33 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Syntactic templates, mean over 33 languages.}
+  \label{tab:templates}
+\end{table}
+
+\begin{table*}[t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}l ccc ccc ccc c ccc ccc ccc@{}}
+    \toprule
+    & \multicolumn{9}{c}{\textit{Instructions}} && \multicolumn{9}{c}{\textit{Responses}} \\
+    \cmidrule(lr){2-10}\cmidrule(l){12-20}
+    & \multicolumn{3}{c}{CR-POS} & \multicolumn{3}{c}{Templates/token} & \multicolumn{3}{c}{Template rate} &
+    & \multicolumn{3}{c}{CR-POS} & \multicolumn{3}{c}{Templates/token} & \multicolumn{3}{c}{Template rate} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){12-14}\cmidrule(lr){15-17}\cmidrule(l){18-20}
+    & \textsc{Nat} & \textsc{Tr} & \textsc{Loc} & \textsc{Nat} & \textsc{Tr} & \textsc{Loc} & \textsc{Nat} & \textsc{Tr} & \textsc{Loc} && \textsc{Nat} & \textsc{Tr} & \textsc{Loc} & \textsc{Nat} & \textsc{Tr} & \textsc{Loc} & \textsc{Nat} & \textsc{Tr} & \textsc{Loc} \\
+    \midrule
+    \texttt{be} & \textbf{7.53} & 9.04 & 9.33 & \textbf{.040} & .157 & .190 & \textbf{.36} & .80 & .73 &  & 8.49 & \textbf{8.26} & 8.29 & .063 & .052 & \textbf{.049} & \textbf{.88} & .89 & \textbf{.88} \\
+    \texttt{bg} & \textbf{8.00} & 9.46 & 9.72 & \textbf{.098} & .210 & .232 & \textbf{.67} & .88 & .88 &  & 8.85 & \textbf{8.58} & 8.59 & \textbf{.084} & .089 & .090 & \textbf{.92} & .94 & \textbf{.92} \\
+    \texttt{ca} & \textbf{8.54} & 9.52 & 10.07 & \textbf{.109} & .198 & .252 & \textbf{.77} & .87 & .89 &  & 9.17 & \textbf{8.99} & 9.01 & .094 & \textbf{.091} & .093 & \textbf{.97} & \textbf{.97} & .98 \\
+    \texttt{cs} & \textbf{7.42} & 8.25 & 8.37 & \textbf{.036} & .101 & .118 & \textbf{.41} & .68 & .72 &  & 8.19 & \textbf{8.06} & \textbf{8.06} & .052 & .044 & \textbf{.042} & \textbf{.84} & .86 & .85 \\
+    \texttt{da} & \textbf{8.60} & 9.43 & 9.64 & \textbf{.107} & .161 & .174 & \textbf{.70} & .88 & .88 &  & 8.72 & \textbf{8.48} & \textbf{8.48} & \textbf{.046} & .049 & .048 & \textbf{.92} & .95 & .93 \\
+    \texttt{de} & \textbf{8.05} & 9.14 & 9.31 & \textbf{.092} & .147 & .162 & \textbf{.66} & .81 & .82 &  & 8.38 & \textbf{8.21} & \textbf{8.21} & \textbf{.053} & .055 & .054 & \textbf{.94} & .96 & .96 \\
+    \texttt{el} & \textbf{8.32} & 9.21 & 9.53 & \textbf{.104} & .202 & .222 & \textbf{.71} & .83 & .86 &  & 8.58 & \textbf{8.29} & 8.33 & \textbf{.066} & .067 & .067 & \textbf{.91} & .96 & .95 \\
+    \texttt{es} & \textbf{8.95} & 9.38 & 9.52 & \textbf{.130} & .197 & .201 & \textbf{.79} & .87 & .88 &  & 9.15 & \textbf{8.81} & \textbf{8.81} & .101 & .093 & \textbf{.092} & \textbf{.98} & \textbf{.98} & \textbf{.98} \\
+    \texttt{et} & \textbf{7.88} & 8.89 & 8.77 & \textbf{.039} & .103 & .097 & \textbf{.40} & .65 & .62 &  & 8.88 & 8.65 & \textbf{8.60} & .074 & .057 & \textbf{.055} & \textbf{.82} & .86 & .85 \\
+    \texttt{fi} & \textbf{7.74} & 8.82 & 8.77 & \textbf{.021} & .059 & .053 & \textbf{.23} & .61 & .59 &  & 9.05 & 8.83 & \textbf{8.82} & .064 & .051 & \textbf{.050} & \textbf{.85} & .88 & .88 \\
+    \texttt{fo} & \textbf{7.77} & 8.53 & 8.87 & \textbf{.053} & .098 & .133 & \textbf{.47} & .73 & .77 &  & 8.35 & \textbf{8.10} & \textbf{8.10} & \textbf{.030} & \textbf{.030} & .036 & \textbf{.85} & .92 & .92 \\
+    \texttt{fr} & \textbf{9.66} & 10.45 & 10.64 & \textbf{.202} & .249 & .253 & \textbf{.90} & .93 & .93 &  & 9.63 & \textbf{9.33} & 9.38 & .146 & \textbf{.138} & .141 & \textbf{.98} & .99 & \textbf{.98} \\
+    \texttt{ga} & \textbf{8.63} & 9.77 & 9.77 & \textbf{.097} & .181 & .184 & \textbf{.72} & .81 & .81 &  & 9.41 & \textbf{8.87} & 8.92 & .101 & .090 & \textbf{.088} & .98 & \textbf{.96} & \textbf{.96} \\
+    \texttt{gl} & \textbf{8.47} & 9.17 & 9.46 & \textbf{.124} & .196 & .203 & \textbf{.78} & .87 & .87 &  & 9.05 & \textbf{8.61} & 8.65 & .107 & \textbf{.090} & .096 & \textbf{.97} & \textbf{.97} & .98 \\
+    \texttt{hr} & \textbf{7.43} & 8.32 & 8.44 & \textbf{.055} & .109 & .121 & \textbf{.44} & .71 & .75 &  & 8.22 & \textbf{8.10} & 8.12 & .052 & \textbf{.046} & .047 & \textbf{.87} & .88 & .88 \\
+    \texttt{hu} & \textbf{7.93} & 8.80 & 8.77 & \textbf{.045} & .101 & .092 & \textbf{.45} & .66 & .64 &  & 8.97 & 8.78 & \textbf{8.76} & .067 & \textbf{.058} & \textbf{.058} & .92 & .94 & \textbf{.91} \\
+    \texttt{is} & \textbf{7.85} & 8.77 & 8.95 & \textbf{.060} & .127 & .140 & \textbf{.54} & .75 & .78 &  & 8.12 & \textbf{7.80} & 7.84 & .038 & .038 & \textbf{.033} & \textbf{.86} & \textbf{.86} & .90 \\
+    \texttt{it} & \textbf{8.85} & 9.53 & 9.95 & \textbf{.130} & .203 & .229 & \textbf{.81} & .90 & .89 &  & 9.13 & \textbf{8.88} & 8.96 & .106 & \textbf{.104} & .106 & \textbf{.97} & .98 & .98 \\
+    \texttt{lt} & \textbf{7.27} & 8.05 & 8.01 & \textbf{.029} & .082 & .075 & \textbf{.28} & .62 & .53 &  & 7.90 & \textbf{7.74} & 7.78 & .044 & .039 & \textbf{.038} & \textbf{.83} & .87 & .86 \\
+    \texttt{lv} & \textbf{7.49} & 8.29 & 8.31 & \textbf{.035} & .104 & .087 & \textbf{.34} & .61 & .59 &  & 8.33 & \textbf{7.97} & 8.00 & .054 & .050 & \textbf{.037} & \textbf{.82} & .84 & .83 \\
+    \texttt{mt} & \textbf{7.91} & 9.28 & 9.27 & \textbf{.077} & .208 & .188 & \textbf{.58} & .82 & .78 &  & 8.70 & \textbf{8.41} & 8.44 & .082 & \textbf{.078} & .079 & \textbf{.93} & .95 & .95 \\
+    \texttt{nb} & \textbf{8.67} & 9.16 & 9.20 & \textbf{.130} & .148 & .148 & \textbf{.71} & .87 & .86 &  & 8.59 & 8.36 & \textbf{8.35} & .049 & .048 & \textbf{.046} & \textbf{.92} & \textbf{.92} & .93 \\
+    \texttt{nl} & \textbf{7.88} & 9.08 & 9.02 & \textbf{.079} & .169 & .169 & \textbf{.54} & .83 & .80 &  & 8.24 & \textbf{8.13} & 8.16 & \textbf{.053} & .055 & .055 & \textbf{.92} & .95 & .94 \\
+    \texttt{pl} & \textbf{7.93} & 8.56 & 8.37 & \textbf{.076} & .113 & .103 & \textbf{.56} & .71 & .68 &  & 8.45 & 8.26 & \textbf{8.24} & .055 & \textbf{.044} & \textbf{.044} & \textbf{.85} & .86 & .86 \\
+    \texttt{pt} & \textbf{8.93} & 9.76 & 9.79 & \textbf{.146} & .217 & .211 & \textbf{.83} & .90 & .90 &  & 9.44 & \textbf{9.05} & \textbf{9.05} & .107 & \textbf{.092} & .094 & \textbf{.98} & \textbf{.98} & \textbf{.98} \\
+    \texttt{ro} & \textbf{7.96} & 8.78 & 9.33 & \textbf{.074} & .118 & .168 & \textbf{.64} & .83 & .85 &  & 8.62 & 8.38 & \textbf{8.30} & .055 & .048 & \textbf{.045} & .92 & \textbf{.91} & .93 \\
+    \texttt{ru} & \textbf{7.44} & 8.89 & 8.58 & \textbf{.046} & .159 & .122 & \textbf{.36} & .74 & .68 &  & 8.19 & \textbf{8.16} & 8.17 & .062 & \textbf{.050} & .051 & \textbf{.87} & .88 & .88 \\
+    \texttt{sk} & \textbf{7.28} & 8.17 & 8.43 & \textbf{.040} & .095 & .131 & \textbf{.43} & .69 & .72 &  & 8.02 & \textbf{7.94} & 7.95 & .042 & \textbf{.040} & \textbf{.040} & \textbf{.85} & .92 & .86 \\
+    \texttt{sl} & \textbf{7.33} & 8.18 & 8.34 & \textbf{.033} & .086 & .111 & \textbf{.37} & .66 & .68 &  & 8.35 & \textbf{8.04} & 8.07 & .054 & \textbf{.041} & .042 & \textbf{.86} & \textbf{.86} & .87 \\
+    \texttt{sq} & \textbf{7.48} & 9.15 & 9.08 & \textbf{.032} & .168 & .166 & \textbf{.41} & .84 & .81 &  & 8.64 & \textbf{8.33} & 8.35 & .058 & .054 & \textbf{.053} & \textbf{.93} & \textbf{.93} & .94 \\
+    \texttt{sv} & \textbf{8.19} & 9.48 & 9.61 & \textbf{.069} & .183 & .193 & \textbf{.53} & .85 & .83 &  & 8.54 & 8.41 & \textbf{8.39} & \textbf{.038} & .046 & .044 & \textbf{.89} & .92 & .92 \\
+    \texttt{tr} & \textbf{7.94} & 8.66 & 8.55 & \textbf{.041} & .088 & .088 & \textbf{.40} & .63 & .64 &  & 9.55 & \textbf{9.00} & 9.01 & .104 & \textbf{.071} & .072 & \textbf{.92} & .93 & .93 \\
+    \texttt{uk} & \textbf{7.69} & 8.91 & 8.84 & \textbf{.051} & .148 & .158 & \textbf{.41} & .80 & .73 &  & 8.38 & \textbf{8.11} & 8.14 & .061 & \textbf{.047} & \textbf{.047} & .88 & .87 & \textbf{.85} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Syntactic templates per language, instructions (left) and responses (right). Lowest value per measure in bold (lower = more diverse).}
+  \label{tab:templates-lang}
+\end{table*}

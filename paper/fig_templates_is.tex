@@ -1,0 +1,21 @@
+% Syntactic templates (Shaib et al., 2024) in Icelandic instructions. Include with \input{fig_templates_is}.
+% Needs: \usepackage{array} and xcolor. POS 5-grams over word tags (PUNCT/SYM removed); see fig_templates.tex.
+\definecolor{tplhi}{RGB}{247,176,120}
+\definecolor{tplmid}{RGB}{252,220,150}
+\definecolor{tpllo}{RGB}{226,232,240}
+\providecommand{\tw}[2]{{\setlength{\fboxsep}{0.6pt}\colorbox{#1}{\strut #2}}}
+\providecommand{\tplname}[3]{{\setlength{\fboxsep}{1pt}\colorbox{#1}{\strut\texttt{#2}}~#3\%}}
+\begin{figure}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.8\linewidth}@{}}
+\textsc{En} & \tw{tplhi}{hey\ }\allowbreak \tw{tplhi}{can\ }\allowbreak \tw{tplhi}{you\ }\allowbreak \tw{tplhi}{summarise\ }\allowbreak \tw{tplhi}{the} main arguments for and against the new proposed uk legal changes to striking? just \tw{tpllo}{in\ }\allowbreak \tw{tpllo}{a\ }\allowbreak \tw{tpllo}{few\ }\allowbreak \tw{tpllo}{bullet\ }\allowbreak \tw{tpllo}{points} please :) \newline {\scriptsize \tplname{tplhi}{INTJ AUX PRON VERB DET}{50} \enspace \tplname{tpllo}{ADP DET ADJ NOUN NOUN}{9}} \\
+\textsc{Tr} is & \tw{tplhi}{Hæ,\ }\allowbreak \tw{tplhi}{geturðu\ }\allowbreak \tw{tplhi}{tekið\ }\allowbreak \tw{tplhi}{saman} helstu \tw{tpllo}{rök\ }\allowbreak \tw{tpllo}{fyrir\ }\allowbreak \tw{tpllo}{og\ }\allowbreak \tw{tpllo}{á\ }\allowbreak \tw{tpllo}{móti} nýjum, \tw{tpllo}{tillögðum\ }\allowbreak \tw{tpllo}{breytingum\ }\allowbreak \tw{tpllo}{á\ }\allowbreak \tw{tpllo}{breskri\ }\allowbreak \tw{tpllo}{löggjöf} varðandi verkföll? Bara í nokkrum punktum, vinsamlega :) \newline {\scriptsize \tplname{tplhi}{INTJ AUX PRON VERB ADV}{39} \enspace \tplname{tpllo}{NOUN ADP CCONJ ADP NOUN}{2} \enspace \tplname{tpllo}{ADJ NOUN ADP ADJ NOUN}{6}} \\
+\textsc{Loc} is & \tw{tplmid}{Hæ,\ }\allowbreak \tw{tplmid}{gætir\ }\allowbreak \tw{tplmid}{þú\ }\allowbreak \tw{tplmid}{að\ }\allowbreak \tw{tplmid}{greina} helstu \tw{tpllo}{rök\ }\allowbreak \tw{tpllo}{fyrir\ }\allowbreak \tw{tpllo}{og\ }\allowbreak \tw{tpllo}{á\ }\allowbreak \tw{tpllo}{móti} nýjum, \tw{tpllo}{fyrirhugaðum\ }\allowbreak \tw{tpllo}{breytingum\ }\allowbreak \tw{tpllo}{í\ }\allowbreak \tw{tpllo}{breskri\ }\allowbreak \tw{tpllo}{löggjöf} varðandi verkföll? Bara í nokkrum liðum, vinsamlega :) \newline {\scriptsize \tplname{tplmid}{INTJ VERB PRON PART VERB}{22} \enspace \tplname{tpllo}{NOUN ADP CCONJ ADP NOUN}{2} \enspace \tplname{tpllo}{VERB NOUN ADP ADJ NOUN}{3}} \\[4pt]
+\textsc{Nat} is & hérna, \tw{tpllo}{geturðu\ }\allowbreak \tw{tpllo}{fundið\ }\allowbreak \tw{tpllo}{góðan\ }\allowbreak \tw{tpllo}{innkaupalista\ }\allowbreak \tw{tpllo}{fyrir} bjór og snakk \tw{tpllo}{til\ }\allowbreak \tw{tpllo}{að\ }\allowbreak \tw{tpllo}{horfa\ }\allowbreak \tw{tpllo}{á\ }\allowbreak \tw{tpllo}{fótboltaleikinn}? \newline \textit{`say, can you find a good shopping list of beer and snacks for watching the football match?'} \newline {\scriptsize \tplname{tpllo}{PRON VERB ADJ NOUN ADP}{8} \enspace \tplname{tpllo}{ADP PART VERB ADP NOUN}{2}} \\
+\textsc{Nat} is & Ágæti, \tw{tpllo}{geturðu\ }\allowbreak \tw{tpllo}{fundið\ }\allowbreak \tw{tpllo}{góðar\ }\allowbreak \tw{tpllo}{uppskriftir\ }\allowbreak \tw{tpllo}{á} þorski með rjómasósu, helst eitthvað fljótlegt og auðvelt? \newline \textit{`dear, can you find good recipes for cod with cream sauce, preferably something quick and easy?'} \newline {\scriptsize \tplname{tpllo}{PRON VERB ADJ NOUN ADP}{8}} \\
+\end{tabular}
+\caption{Syntactic templates in Icelandic instructions, as in Figure~\ref{fig:templates}: one English source with its translated and localized versions (top) and native instructions with our glosses (bottom). The number is the share of the set's instructions that contain the template. The most frequent template occurs in 50\% of English, 39\% of translated and 22\% of localized instructions, but in only 9\% of native ones.}
+\label{fig:templates-is}
+\end{figure}

@@ -12,7 +12,6 @@ from vllm import LLM, SamplingParams
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from str_utils import de_md_logits_processor_for_llama3_1, flaming_tokens
 import str_utils
-from prompt_utils import make_prompt_encoder
 
 ################
 # Configurations
@@ -120,31 +119,20 @@ def main():
     
     # Set the device
     os.environ["CUDA_VISIBLE_DEVICES"] = args.device
-
-    # Obtain config from configs/model_configs.json
-    with open("../configs/model_configs.json", "r", encoding="utf-8") as f:
-        model_configs = json.load(f)
-    model_config = model_configs[args.model_path]
-
     # Set generation engine
     if args.engine == "vllm":
-        # swap_space was removed from newer vLLM versions; only pass it where it still exists
-        from vllm.engine.arg_utils import EngineArgs
-        swap_kwargs = {"swap_space": args.swap_space} if "swap_space" in EngineArgs.__dataclass_fields__ else {}
-        # Create vllm instance
+        # Create vllm instance  
         llm = LLM(model=args.model_path,
                 dtype=args.dtype,
                 trust_remote_code=True,
                 gpu_memory_utilization=args.gpu_memory_utilization,
                 max_model_len=args.max_model_len,
-                **swap_kwargs,
+                swap_space=args.swap_space,
                 tensor_parallel_size=args.tensor_parallel_size,
                 seed=args.seed if args.seed is not None else args.timestamp,
                 enable_prefix_caching=True,
                 enforce_eager=args.enforce_eager,
-                limit_mm_per_prompt={"image": 0},
-                **model_config.get("vllm_kwargs", {}))
-        encode_prompt = make_prompt_encoder(args.model_path, model_config)
+                limit_mm_per_prompt={"image": 0})
     elif args.engine == "hf":
         # Load the model and tokenizer
         tokenizer = AutoTokenizer.from_pretrained(args.model_path)
@@ -153,7 +141,12 @@ def main():
             device_map={'':torch.cuda.current_device()},
             torch_dtype=torch.bfloat16 if args.dtype == "bfloat16" else torch.float16
         )
-
+    
+    
+    # Obtain config from configs/model_configs.json
+    with open("../configs/model_configs.json", "r", encoding="utf-8") as f:
+        model_configs = json.load(f)
+    model_config = model_configs[args.model_path]
 
     def build_pre_query_template(persona_text, idiom):
         if args.control_tasks:
@@ -196,9 +189,7 @@ def main():
     else:
         logits_processor = None
         
-    # Define sampling parameters. Newer vLLM versions no longer accept per-request logits_processors, so the
-    # argument is only passed when one is used.
-    processor_kwargs = {"logits_processors": [logits_processor]} if logits_processor else {}
+    # Define sampling parameters
     sampling_params = SamplingParams(
         n=args.n,
         temperature=args.temperature,
@@ -207,7 +198,7 @@ def main():
         skip_special_tokens=args.skip_special_tokens,
         stop=stop_tokens,
         stop_token_ids=stop_token_ids,
-        **processor_kwargs
+        logits_processors=[logits_processor] if logits_processor else None
     )
     
     ################
@@ -221,7 +212,7 @@ def main():
 
         # Generate outputs
         if args.engine == "vllm":
-            output = llm.generate(encode_prompt(pre_query_template), sampling_params)
+            output = llm.generate(pre_query_template, sampling_params)
             output_list = output[0].outputs
             if args.shuffle:
                 random.shuffle(output_list)

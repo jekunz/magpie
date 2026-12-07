@@ -1,0 +1,417 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{dirtytalk}
+\usepackage{todonotes}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\bibliographystyle{unsrtnat}
+
+% Analysis that is still missing and that the argument depends on
+\newcommand{\analysistodo}[1]{\todo[inline,color=red!20]{\textbf{Analysis:} #1}}
+
+\title{Native or Translated? Comparing Directly Generated and Translated Synthetic Instruction Data in 38 European Languages}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Instruction-tuning data for non-English languages is often created by translating English datasets, which is simple but introduces translationese and anglocentric content. Generating the data directly in the target language with an LLM is an increasingly common alternative, but its costs and benefits are not well understood. We generate 20,000 instruction--response pairs natively with Gemma-3-27B in 38 European languages using Magpie-style prompting, and compare them with translations of an English dataset generated the same way, using either a standard or a localizing translation prompt. We frame the comparison as a trade-off between matching the instructions speakers of a language would ask and the quality of the responses. Native data is far more locally grounded: 27--73\% of its entity mentions are tied to the language's own country, against at most 6\% for localized translation, which changes almost nothing about the content of the English source. Native instructions are also lexically more diverse. At the same time, native responses are 40--50\% shorter, and native topic distributions narrow sharply in the lowest-resourced languages.
+\todo[inline]{Add the response-quality result once it exists (Section~\ref{sec:discussion}).}
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Most instruction-tuning data is in English. For other languages, the default is to machine-translate English datasets. Translated text, however, is simpler and more standardized than text originally written in a language \citep{baker}, a loss of lexical and morphological diversity that is at least as strong in machine translation \citep{vanmassenhove-etal-2021-machine}. Models fine-tuned on translated instruction data also inherit a preference for translationese \citep{gellerstam86,kunz-2026-preferences}. Translated data also carries over the cultural frame of its source: knowledge, topics and issues that matter in one linguistic region but not another \citep{hershcovich-etal-2022-challenges} cannot appear in it.
+
+Generating the data directly in the target language with an LLM avoids both problems in principle: the model can draw on what it learned from text written in that language.\footnote{What a multilingual model samples from is not obvious. Models may process meaning partly through English as a latent language \citep{wendler-etal-2024-llamas}, although this may partly be an artefact of the probing method \citep{bayazit-etal-2026-lingua}, and they show skills unlikely to come from small target-language corpora alone \citep{holmstrom-etal-2023-bridging}.} But this relies on the model's competence in the target language, which is weaker and less evenly distributed than in English, both for fluency and for factual knowledge \citep{diskind-etal-2026-cross}. Translation, in contrast, starts from a dataset whose topic distribution and quality can be checked once, in one language. It can also be asked to adapt cultural references, similar to how \citet{simonsen-etal-2026-reformulate} reformulate data, or how some evaluation datasets were culturally adapted.
+
+We compare the two strategies directly, at scale. We generate native data with Magpie \citep{xu2024magpiealignmentdatasynthesis} in 38 European languages that range from Russian and German to Faroese and Irish. We compare it with standard and localized translations of English data from the same generator and pipeline. We ask:
+\begin{description}
+  \item[RQ1] Is native or translated data more linguistically diverse?
+  \item[RQ2] Is native or translated data more diverse and more locally grounded in content?
+  \item[RQ3] Do the answers depend on how well-resourced the language is?
+  \item[RQ4] Does a localizing translation prompt compensate for linguistic flattening or for the lack of local grounding?
+  \item[RQ5] Are native responses as correct and helpful as translated ones?\todo{Not yet answered; see \S\ref{sec:discussion}.}
+\end{description}
+\S\ref{sec:framework} relates these questions to one quantity: how far a dataset is from the data an ideal assistant for the language would be trained on. RQ1, RQ2 and RQ4 concern which instructions the data contains and in what form, RQ5 concerns the responses, and RQ3 asks how both depend on resourcedness. The questions also bear on two broader issues: to what extent LLMs adapt their output to the norms associated with the language of a query, and whether they produce more uniform text in lower-resource languages.
+
+\paragraph{Contributions.}
+(1) A simple framework that separates errors in the instructions from errors in the responses, connects our measurements to the research questions, and predicts when translation should win (\S\ref{sec:framework}).
+(2) Parallel native, translated and localized datasets of 20,000 pairs each in 38 languages.\todo{Release statement and link.}
+(3) An analysis of length, lexical diversity, topics and named entities along language resourcedness (\S\ref{sec:results}).
+
+%=====================================================================
+\section{A Formal View of the Comparison}
+\label{sec:framework}
+
+\input{fig_framing}
+
+\paragraph{Notation.}
+Let $M$ be the generator model and $\ell$ the target language. We compare three distributions over instruction--response pairs $(x, y)$:
+\begin{itemize}
+  \item $p^*_\ell(x, y)$: the \emph{ideal} data, i.e.\ the requests speakers of $\ell$ actually make, in the proportions they make them, each with the answer a good assistant would give in $\ell$. It is not observable, but it is what both strategies try to approximate.
+  \item $q_{\text{nat}}(x, y)$: what $M$ writes when it generates instruction and response directly in $\ell$.
+  \item $q_{\text{tr}}(x, y)$: what $M$ writes in English, passed through a translation step $T_\ell$. For localized data, the translation step also swaps culturally specific elements (names, places, currencies) but keeps the task.
+\end{itemize}
+
+\paragraph{Two ways to be wrong.}
+Splitting $p^*_\ell(x, y) = p^*_\ell(x)\, p^*_\ell(y \mid x)$ shows that a dataset can miss the ideal in two ways: it can contain the \emph{wrong instructions} ($q(x) \neq p^*_\ell(x)$: not the requests speakers of $\ell$ make), or the \emph{wrong responses} to them ($q(y \mid x) \neq p^*_\ell(y \mid x)$: not what a good assistant would answer, in content or in form). We expect the two strategies to fail on different sides. Translated instructions can only contain what English users ask, so whatever is specific to speakers of $\ell$ is missing, and localization only changes surface details. Native responses, in contrast, depend entirely on $M$'s competence in $\ell$, while translated responses are written in $M$'s strongest language.
+
+\paragraph{Relation to the research questions.}
+RQ2 asks about the instruction side: topics and named entities show which requests each dataset contains, and how much of them is specific to $\ell$. Missing content matters more here than extra content, so diversity matters as a proxy for how much of $p^*_\ell(x)$ the data covers. RQ1 asks about form on both sides: whether the text reads as speakers of $\ell$ write it, or as translationese. RQ4 asks whether localization moves $q_{\text{tr}}$ closer to $p^*_\ell$, and RQ5 about the correctness of the responses, where translation should have its advantage. RQ3 asks how all of this changes with resourcedness, for which the response side gives a concrete prediction.
+
+\subsection{When are translated responses better?}
+\label{sec:framework-crossover}
+
+Let $\varepsilon_\ell$ be the rate at which $M$ produces an unacceptable response (factually wrong, unhelpful or ungrammatical) when it answers directly in $\ell$, $\varepsilon_e$ the corresponding rate in English, and $\tau_\ell$ the rate at which translation into $\ell$ makes an acceptable response unacceptable. If the error sources are independent,
+\begin{equation}
+  \mathrm{err}_{\text{nat}} \approx \varepsilon_\ell,
+  \qquad
+  \mathrm{err}_{\text{tr}} = 1 - (1 - \varepsilon_e)(1 - \tau_\ell) \le \varepsilon_e + \tau_\ell .
+\end{equation}
+Native responses are therefore more reliable only if, to first order,
+\begin{equation}
+  \varepsilon_\ell - \varepsilon_e < \tau_\ell ,
+  \label{eq:crossover}
+\end{equation}
+that is, if $M$'s competence gap between $\ell$ and English is smaller than the error introduced by translation. For localized data, substitution adds its own error $\sigma_\ell$, so $\mathrm{err}_{\text{loc}} \approx \varepsilon_e + \tau_\ell + \sigma_\ell$.
+
+Both sides of Eq.~\ref{eq:crossover} depend on how much $\ell$-language data $M$ has seen, which we approximate by the language's size $r$ in FineWeb-2 \citep{penedo2025fineweb2}. We expect them to grow at different rates as $r$ decreases.
+\begin{itemize}
+  \item \textbf{Translation error grows slowly.} Translation is strongly constrained: the source fixes the content, so $H(Y_\ell \mid Y_e) \ll H(Y_\ell \mid X_\ell)$. The reasoning behind the answer also happens in English.
+  \item \textbf{The competence gap grows faster.} Models often know facts or have skills in English that they fail to use in other languages \citep{chua2024crosslingual}, and this gap should widen as $r$ decreases.
+\end{itemize}
+Writing $\Delta(r) = \varepsilon_\ell(r) - \varepsilon_e - \tau_\ell(r)$, we predict that $\Delta$ increases as $r$ decreases, with a crossover point $r^*$ where $\Delta(r^*) = 0$. Below $r^*$, translated data has the more reliable responses, even if native data remains closer to the target instruction distribution. This is the resource dependence that RQ3 asks about, on the response side.
+
+\analysistodo{RQ5 is not yet answered: estimate $\varepsilon_\ell$, $\varepsilon_e$ and $\tau_\ell$ per language (see \S\ref{sec:discussion}). Without this, the paper can only claim the instruction-side half of the trade-off.}
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Translationese and translated training data.}
+Translated text is simpler, more explicit and more normalised than original text \citep{baker}, and machine translation reduces lexical and morphological diversity further \citep{vanmassenhove-etal-2021-machine}. Models trained on translated instruction data prefer translationese \citep{kunz-2026-preferences}.
+
+\paragraph{Synthetic vs.\ translated instruction data.}
+\citet{pranida-etal-2025-culturally}
+\todo[inline]{Expand: multilingual Magpie-style and self-instruct data; culturally adapted translation; comparisons of translated vs.\ natively written or generated SFT data.}
+
+\paragraph{Culture and language in LLMs.}
+\citet{hershcovich-etal-2022-challenges}; cross-lingual knowledge consistency \citep{diskind-etal-2026-cross,chua2024crosslingual}.
+
+%=====================================================================
+\section{Data}
+\label{sec:data}
+
+\input{fig_setup}
+
+\subsection{Native generation}
+We use \textit{google/gemma-3-27b-it} with vLLM on one A100 GPU. Magpie-style generation requires the model to continue an empty user turn. Other recent open models we tried did not do this reliably: they ended the user turn immediately (Qwen3, Gemma~4), or produced mixed-language text even for Swedish (Mistral Small).\todo{Check exact model names.}
+
+For each of the 38 languages and for English, we generate 100,000 pairs. Instructions are sampled with temperature 1.15 (top-$p$ 1.0, stopping at the first newline), with a system prompt that asks for a single message a person would send to an AI assistant, written in the target language, without preamble or a description of the speaker.\footnote{Full prompts are in Appendix~\ref{app:prompts}.} Responses are generated without a system prompt, with temperature 0.7 and at most 4,096 new tokens.
+
+\subsection{Filtering}
+\input{fig_filtering}
+All languages go through the same three steps (Table~\ref{tab:filtering}).
+\begin{enumerate}
+  \item \textbf{Basic filtering and near-duplicate removal.} We drop samples with an instruction under 10 or a response under 20 characters, and samples whose lowercased instruction has a word 5-gram Jaccard similarity of $\geq 0.5$ to an earlier kept instruction.\todo{Draft said $\leq 0.5$; check the code.}
+  \item \textbf{Language identification.} We run GlotLID v3 \citep{kargaran2023glotlid} on instruction and response separately, after stripping code, URLs, LaTeX and markdown. A sample is removed if either field is assigned another language with probability $\geq 0.9$.
+  \item \textbf{Semantic deduplication to 20,000 samples.} We embed instructions with bge-m3 \citep{chen2024bgem3} and keep a sample only if its cosine similarity to all kept instructions is below a threshold, which we set per language by binary search to the strictest value that keeps at least 20,000 samples.
+\end{enumerate}
+Language identification removes most for the closely related BCMS varieties (Bosnian 16,000, Montenegrin 14,634, Macedonian 13,044, Croatian 12,467) and for Faroese (7,112), showing that the generator drifts into neighbouring languages there.
+
+\subsection{Translation}
+The 20,000 filtered English pairs are translated into every language with the same model, instruction and response separately, with greedy decoding. The \textbf{standard} prompt asks for a translation that preserves formatting and technical terms. The \textbf{localized} prompt asks for natural, idiomatic text and for culturally specific settings, customs, holidays, place names, currencies and units tied to English-speaking culture to be adapted to the target culture, as long as the task stays the same (Appendix~\ref{app:prompts}).
+
+%=====================================================================
+\section{Analysis Setup}
+\label{sec:setup}
+
+\input{fig_dimensions}
+
+We compare, per language, the native (\textsc{Nat}), translated (\textsc{Tr}) and localized (\textsc{Loc}) sets, with the English source as reference. Resourcedness is the language's word count in FineWeb-2 \citep{penedo2025fineweb2}, which ranges from $10^{8}$ (Faroese) to $5.9 \times 10^{11}$ (Russian). We report Spearman's $\rho$ with this size, and group languages into high, mid and low tiers for tables.\todo{Define tier boundaries. Montenegrin has no FineWeb-2 size and is excluded from correlations.}
+
+\paragraph{Within-language comparison.} Word-based statistics depend on morphology and script, so we compare conditions within a language and correlate the \emph{differences} (e.g.\ \textsc{Nat} $-$ \textsc{Tr}) with resourcedness.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Length}
+Native instructions and responses are the shortest, below English in every tier, and they get shorter as resourcedness decreases (Table~\ref{tab:length-tier-condition}). Native responses are 40\% (high tier) to 51\% (low tier) shorter than translated ones. Translations are longer than their English source. Localized instructions are somewhat shorter than standard translations, responses are not.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{Instructions} & \multicolumn{3}{c}{Responses} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+    Tier & \textsc{Nat} & \textsc{Tr} & \textsc{Loc} & \textsc{Nat} & \textsc{Tr} & \textsc{Loc} \\
+    \midrule
+    High & 145 & 263 & 214 & 2097 & 3475 & 3472 \\
+    Mid  & 130 & 212 & 196 & 1830 & 3248 & 3239 \\
+    Low  & 115 & 217 & 204 & 1620 & 3322 & 3330 \\
+    \midrule
+    English source & \multicolumn{3}{c}{173} & \multicolumn{3}{c}{3114} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mean length in characters, by resource tier and condition.}
+  \label{tab:length-tier-condition}
+\end{table}
+
+\subsection{Linguistic diversity (RQ1)}
+We measure lexical diversity with Unique-$n$ \citep{johnson1944,templin1957}, the ratio of distinct word $n$-grams to all $n$-grams, for $n = 1, 2, 3$ (Unique-1 is the type--token ratio). Unique-$n$ falls as the amount of text grows, so we compute it on a fixed budget of word tokens per set (100k for instructions, 1M for responses; $n$-grams do not cross text boundaries). We also report the gzip compression ratio as a measure of repetition. Because native texts are much shorter, we also compare length-matched subsets, in which all three conditions of a language have the same number of texts in every length bin. Word-based counts depend on morphology, so we compare conditions within a language, not languages with each other.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l cc cc cc@{}}
+    \toprule
+    & \multicolumn{2}{c}{high} & \multicolumn{2}{c}{mid} & \multicolumn{2}{c}{low} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+    & \textsc{Nat} & \textsc{Tr} & \textsc{Nat} & \textsc{Tr} & \textsc{Nat} & \textsc{Tr} \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Instructions}} \\
+    Unique-1 & \textbf{.107} & .098 & \textbf{.154} & .121 & \textbf{.164} & .111 \\
+    Unique-2 & \textbf{.426} & .361 & \textbf{.538} & .403 & \textbf{.547} & .372 \\
+    Unique-3 & \textbf{.673} & .557 & \textbf{.782} & .594 & \textbf{.803} & .557 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Responses}} \\
+    Unique-1 & .055 & .053 & .075 & .072 & .070 & .064 \\
+    Unique-2 & .412 & .417 & .490 & .491 & .440 & .440 \\
+    Unique-3 & .718 & .726 & .773 & .769 & .740 & .739 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Unique-$n$ on length-matched data, mean over the languages in each resource tier. \textsc{Loc} is within 0.015 of \textsc{Tr} everywhere. Values are comparable within a column pair, not across tiers.}
+  \label{tab:unique-n}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Instructions.} On length-matched data, native instructions have higher Unique-$n$ than translated ones in every tier and for every $n$ (Table~\ref{tab:unique-n}); for Unique-3 this holds in all 37 languages, for Unique-2 in 36. The advantage grows as resourcedness decreases (Spearman $\rho$ of the native$-$translated difference with FineWeb-2 size: $-0.68$, $-0.63$, $-0.66$ for $n = 1, 2, 3$; $-0.83$ for Unique-1 without length matching).
+  \item \textbf{Responses.} Native and translated responses have nearly the same Unique-$n$ once length-matched (differences $\le 0.008$, $|\rho| \le 0.25$ with resourcedness), but native responses are more repetitive (compression ratio $+0.07$ to $+0.09$).
+  \item \textbf{Localization} does not change lexical diversity: length-matched \textsc{Loc} and \textsc{Tr} differ by less than 0.003 in Unique-1 in every tier.
+\end{itemize}
+\input{fig_templates}
+
+\paragraph{Syntactic templates.} Unique-$n$ captures repetition in wording but not in sentence structure, which is where translation from English is most likely to leave traces. We therefore follow \citet{shaib-etal-2024-detection} and measure repetition over part-of-speech (POS) sequences. We tag the same length-matched subsets with Stanza \citep{qi-etal-2020-stanza}, using the Universal Dependencies POS tag set \citep{nivre-etal-2020-universal}. Because the 17 tags are shared across languages, a template in $\ell$ can be compared directly with one in the English source. Stanza has models for 34 of our 38 languages; Macedonian, Luxembourgish, Bosnian and Montenegrin are excluded from this analysis. Responses are formatted in Markdown, so with punctuation the most frequent POS sequences are list and bold markers. We therefore remove punctuation and symbol tags and cut every set to the same number of word tags (37k for instructions, 94k for responses).\footnote{Before removing punctuation, we tag the first 50k (instructions) and 150k (responses) words of each set in a fixed random order. The smaller budgets than for Unique-$n$ keep the tagging cost manageable.}
+
+A \emph{template} is one of the 100 most frequent POS $n$-grams of a set, for $n = 4, \dots, 8$; $n$-grams do not cross text boundaries. Following \citet{shaib-etal-2024-detection}, we report
+\begin{itemize}
+  \item \textbf{CR-POS}, the gzip compression ratio of the concatenated tag sequences (higher = more repetitive structure);
+  \item \textbf{templates per token}, the number of template occurrences divided by the number of words, averaged over $n$; and
+  \item \textbf{template rate}, the share of texts that contain at least one template ($n = 6$).
+\end{itemize}
+We also report Unique-$n$ over POS $n$-grams, averaged over $n = 4, \dots, 8$. To test whether translated data carries over English structures, we compute the share of a set's templates that are also among the templates of the English source. As for the lexical metrics, we compare conditions only within a language. Tagging accuracy is lower for low-resource languages, but native and translated text are tagged by the same model. Absolute values are not comparable to those of \citet{shaib-etal-2024-detection}, who use the finer-grained Penn Treebank tag set on English. Figure~\ref{fig:templates} shows example instructions with templates highlighted ($n = 5$).
+
+\todo{Results paragraph and table for syntactic templates (\texttt{analysis/compare\_out/pos\_templates\_words.csv}).}
+
+\todo{Figure: $\Delta$Unique-$n$ and $\Delta$compression vs.\ FineWeb-2 size (\texttt{deltas\_vs\_resource\_length\_matched.pdf}).}
+\analysistodo{Language fidelity: sentence-level language ID on native data, to check that higher lexical diversity in low-resource languages is not partly code-switching, drift into neighbouring languages or non-standard spelling.}
+
+\subsection{Topics (RQ2, RQ3)}
+We embed 2,000 instructions per set with bge-m3. To remove the language signal, we center each language's embeddings on the mean of its \textsc{Tr} set, whose content is that of the English source. We then cluster with spherical $k$-means ($k = 40$) on native and translated data. As a sanity check, 90.4\% of translated instructions fall in the same topic as their English source (79\% for Irish and 71\% for Maltese, where the embedding model is weakest).
+
+\begin{itemize}
+  \item \textbf{Native data moves away from the English topic mix}, translations do not: the total variation distance between native and translated topic distributions is 58\% on average (noise floor 7.7\%), and it is larger for lower-resource languages ($\rho = -0.74$; Figure~\ref{fig:topic-change}).
+  \item \textbf{Which topics.} Native data over-represents translation and pronunciation requests, short factual questions (\say{what is the capital of \ldots}), spelling and rewriting help, and recipes. Requests to summarise news articles, frequent in English, are almost absent.
+  \item \textbf{Native topics narrow in low-resource languages.} The effective number of topics (exponentiated topic entropy) is 32.6--35.0 for all translated and localized sets, but 5.5--31.2 for native sets, and it falls with resourcedness ($\rho = 0.67$). The lowest are Irish (5.5), Maltese (8.9) and Faroese (16.9). In Irish, 62 percentage points more instructions than in translation fall into a single cluster of short factual questions.
+  \item \textbf{Localization} leaves the topic mix unchanged (Jensen--Shannon distance to English $\leq 0.21$ for all \textsc{Loc} sets, vs.\ 0.46--0.83 for \textsc{Nat}).
+  \item \textbf{Relatedness.} Native topic mixes of geographically close languages are more similar, beyond genealogical relatedness (partial Mantel $\rho = 0.19$, $p = .017$, controlling for script, size difference and the topic mix of translated data); genealogical relatedness has no significant effect once geography is controlled ($p = .06$). Translated data shows no such geographic effect.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/topic_change_tvd.pdf}
+  \caption{Total variation distance between the native and translated topic distribution per language, with 95\% bootstrap intervals and noise floor.}
+  \label{fig:topic-change}
+\end{figure}
+
+\subsection{Named entities (RQ2, RQ4)}
+For the same 2,000 samples per set, Gemma-3-27B lists the named entities in instruction and response (people, places, organizations, products, works, events, holidays), each with its English Wikipedia name and the country it is most associated with. We compare entity diversity with Hill--Shannon diversity at equal estimated sample coverage, to correct for different numbers of mentions.\todo{Cite coverage-based rarefaction (Chao \& Jost).}
+
+\begin{itemize}
+  \item \textbf{Native data is local.} The language's own country is the most frequent country in native data for every language, at 27--73\% of mentions with a country (Table~\ref{tab:entity-countries}). In localized data, the US accounts for 48--58\% and the local country for at most 12\%. Overall, 11--45\% of native mentions are local (\textsc{Tr} $\leq 3\%$, \textsc{Loc} $\leq 6\%$), and 7--12\% are anglophone (\textsc{Tr} and \textsc{Loc} 25--32\%).\footnote{Irish is excluded from the anglophone share, since Ireland is both its local and an anglophone country.}
+  \item \textbf{Native data adds new entities.} 80\% of native mentions are of entities absent from the English source, against 33\% for \textsc{Tr} (the noise floor of extraction on identical content) and 39\% for \textsc{Loc}.
+  \item \textbf{Native data is not uniformly more diverse in entities.} Native data mentions fewer entities per sample (5.7 vs.\ 8.8). At equal coverage its diversity is on average similar to translated data, but it varies much more across languages, and is lower than translated in Spanish, Italian, Portuguese, French, Danish, Bokmål and Galician (Figure~\ref{fig:entities}).
+  \item \textbf{Smaller languages:} native entity diversity and the share of new entities decrease slightly with resourcedness ($\rho = -0.29$ and $-0.27$), while the local share increases ($\rho = 0.21$).
+  \item \textbf{Closely related varieties} have the lowest local shares and spread across the region: Bosnian (27\%; Croatia 12\%) and Montenegrin (31\%; Serbia 10\%).
+\end{itemize}
+\todo[inline]{Entity names are often returned in the target language rather than in English (e.g.\ \textit{Deutschland}, \textit{Estados Unidos}), which inflates the share of new entities and the distinct counts. Add a canonicalisation step (e.g.\ Wikidata linking) or report as a limitation.}
+\analysistodo{Validate the LLM entity extraction and country assignment on a manually annotated sample (a few languages, $\sim$100 pairs each).}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/entities_vs_resource.pdf}
+  \caption{Entity diversity, share of mentions not in the English source, and local and anglophone share of entity mentions, by FineWeb-2 size. Labelled points are native data.}
+  \label{fig:entities}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Language & Native & Localized \\
+\midrule
+Russian & Russia 50, United States 16, Italy 6 & United States 53, United Kingdom 10, Russia 7 \\
+German & Germany 50, United States 11, Italy 9 & United States 54, United Kingdom 10, Germany 6 \\
+Spanish & Spain 39, United States 14, Mexico 7 & United States 57, United Kingdom 10, Japan 4 \\
+French & France 59, United States 13, Italy 5 & United States 53, United Kingdom 10, France 7 \\
+Italian & Italy 67, United States 9, France 3 & United States 52, Italy 12, United Kingdom 10 \\
+Portuguese & Brazil 50, Portugal 14, United States 11 & United States 51, United Kingdom 11, Brazil 7 \\
+Dutch & Netherlands 49, United States 12, Italy 5 & United States 54, United Kingdom 10, Netherlands 6 \\
+Polish & Poland 55, United States 12, Italy 4 & United States 52, United Kingdom 10, Poland 6 \\
+Turkish & Turkey 65, United States 9, Italy 5 & United States 55, United Kingdom 10, Japan 5 \\
+Swedish & Sweden 56, United States 14, Italy 5 & United States 51, United Kingdom 10, Sweden 8 \\
+Czech & Czech Republic 43, United States 16, Italy 9 & United States 52, United Kingdom 11, Czech Republic 5 \\
+Romanian & Romania 53, United States 15, France 4 & United States 52, United Kingdom 9, Romania 8 \\
+Norwegian Bokmål & Norway 61, United States 10, Italy 4 & United States 52, United Kingdom 11, Norway 7 \\
+Hungarian & Hungary 55, United States 10, Italy 5 & United States 52, United Kingdom 11, Hungary 6 \\
+Danish & Denmark 59, United States 9, Italy 7 & United States 48, Denmark 12, United Kingdom 10 \\
+Ukrainian & Ukraine 63, United States 13, United Kingdom 3 & United States 55, United Kingdom 9, Ukraine 6 \\
+Greek & Greece 73, United States 8, Italy 5 & United States 52, United Kingdom 9, Greece 7 \\
+Finnish & Finland 51, United States 15, United Kingdom 5 & United States 50, United Kingdom 12, Finland 6 \\
+Bulgarian & Bulgaria 55, United States 12, Greece 4 & United States 51, United Kingdom 10, Bulgaria 7 \\
+Slovak & Slovakia 47, United States 14, Italy 6 & United States 53, United Kingdom 10, Italy 5 \\
+Lithuanian & Lithuania 57, United States 12, United Kingdom 3 & United States 52, United Kingdom 10, Lithuania 5 \\
+Bosnian & Bosnia and Herzegovina 27, United States 19, Croatia 12 & United States 55, United Kingdom 10, Japan 5 \\
+Catalan & Spain 58, United States 14, France 4 & United States 53, United Kingdom 11, Spain 6 \\
+Slovenian & Slovenia 52, United States 14, Italy 5 & United States 53, United Kingdom 10, Japan 5 \\
+Croatian & Croatia 51, United States 16, United Kingdom 4 & United States 52, United Kingdom 10, Japan 5 \\
+Estonian & Estonia 59, United States 10, Italy 4 & United States 53, United Kingdom 11, Japan 5 \\
+Latvian & Latvia 57, United States 15, United Kingdom 4 & United States 51, United Kingdom 10, Latvia 7 \\
+Albanian & Albania 49, United States 12, Italy 8 & United States 54, United Kingdom 9, Italy 5 \\
+Serbian (Cyrillic) & Serbia 45, United States 17, Italy 5 & United States 57, United Kingdom 10, Italy 5 \\
+Icelandic & Iceland 64, United States 15, United Kingdom 4 & United States 54, United Kingdom 10, Iceland 6 \\
+Macedonian & North Macedonia 41, United States 17, Greece 6 & United States 53, United Kingdom 11, Japan 5 \\
+Galician & Spain 73, United States 7, United Kingdom 3 & United States 55, United Kingdom 11, Japan 5 \\
+Belarusian & Belarus 52, United States 12, Russia 7 & United States 56, United Kingdom 10, Italy 5 \\
+Irish & Ireland 66, United States 13, United Kingdom 6 & United States 58, United Kingdom 9, Italy 5 \\
+Maltese & Malta 44, United States 19, Italy 9 & United States 58, United Kingdom 9, Italy 4 \\
+Luxembourgish & Luxembourg 55, United States 11, Germany 6 & United States 56, United Kingdom 10, Japan 5 \\
+Faroese & Faroe Islands 46, United States 14, Denmark 12 & United States 56, United Kingdom 10, Japan 5 \\
+Montenegrin & Montenegro 31, United States 16, Serbia 10 & United States 55, United Kingdom 10, Japan 5 \\
+\bottomrule
+\end{tabular}
+\caption{Top three countries associated with the named entities in native and localized data (\% of entity mentions with a country), languages ordered by FineWeb-2 size.}
+\label{tab:entity-countries}
+\end{table*}
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Instruction side: native wins.}
+In the terms of \S\ref{sec:framework}, our results concern the instructions and the form of the data, not the correctness of the responses. On the instruction side, native generation is clearly closer to $p^*_\ell$: its topics and entities depart from the English source, are tied to the language's own countries, and are more similar across geographically close languages. Translation cannot add this content, and localization barely changes it: it adapts a few surface elements but leaves the topics, the lexical diversity and the anglophone entity mix of the English source intact (RQ4).
+
+\paragraph{Uniformity in low-resource languages.}
+The data supports more uniform output in lower-resource languages, but only in content: native topic distributions narrow sharply (Irish, Maltese, Faroese), and native responses become shorter and more repetitive. Lexical diversity of native instructions shows the opposite trend (RQ3).
+\todo{Discuss why: narrow $\ell$-conditioned prior of $M$ in small languages vs.\ more varied surface forms.}
+
+\paragraph{Response side: open.}
+\analysistodo{\textbf{Response quality and factual accuracy (crucial).} Compare \textsc{Nat}, \textsc{Tr} and \textsc{Loc} responses within the same topic cluster: (a) factual accuracy of claims, especially about local entities, with a stronger model with retrieval and a manually checked sample; (b) helpfulness, pairwise with an LLM judge; (c) fluency and grammaticality, with native-speaker spot checks in a few languages. Estimate $\varepsilon_\ell$, $\tau_\ell$ and the crossover $r^*$ of Eq.~\ref{eq:crossover} along FineWeb-2 size.}
+\analysistodo{Translation quality: sample-based check of $\tau_\ell$ and of whether localization substitutions keep the task intact ($\sigma_\ell$).}
+
+\paragraph{Further considerations.}
+\todo[inline]{Separation of content and form in the evaluation; cross-lingual transfer and the one model--many models view of generation vs.\ translation; what diversity is and why it matters for SFT data.}
+
+%=====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Native generation produces instruction data whose content is far more locally grounded than translated data, and localized translation does not close this gap. Native instructions are lexically more diverse (RQ1) and differ more in content from the English source the lower the resourcedness, while their topic range narrows in the smallest languages (RQ2, RQ3). Whether this advantage outweighs weaker responses is the open question that determines which data to use.
+\todo{Final answer once response quality is measured; downstream fine-tuning as follow-up.}
+
+\section*{Limitations}
+\begin{itemize}
+  \item A single generator: Magpie-style generation only worked with Gemma-3-27B among the models we tried.
+  \item The embedding model (bge-m3) has no official coverage of Faroese and Luxembourgish, and topic agreement is lower for Irish and Maltese.
+  \item Entity extraction and country assignment are done by an LLM and not yet validated; entity names are not fully canonicalised.
+  \item FineWeb-2 size is a proxy for how much of a language the generator has seen.
+  \item The Gemma 3 Magpie template stops instructions at the word \textit{model}, which also truncates native instructions containing \textit{modell} (e.g.\ Swedish, Norwegian, German).\todo{Quantify how many.}
+\end{itemize}
+
+\bibliography{biblio}
+
+\appendix
+\section{Prompts}
+\label{app:prompts}
+
+\paragraph{Instruction generation (system prompt).}
+\textit{Imagine a person talking to an AI assistant. Write, in \{language\}, a single message this person would naturally send to an AI assistant. Output only that message itself, exactly as the person would type it -- no preamble, no headers, no explanation of the scenario, and no description of who is speaking.}
+
+\paragraph{Standard translation.}
+\textit{Translate the following English text into \{language\}. Preserve all formatting, markdown, code blocks, lists, and technical terms exactly. Respond with only the translation, nothing else.}
+
+\paragraph{Localized translation.}
+\textit{Translate the following English text into natural, idiomatic \{language\} -- the way a native speaker of \{language\} would actually write it, not a literal word-for-word translation. Preserve all formatting, markdown, code blocks, and lists exactly. If the text refers to a setting, custom, holiday, place name, currency, or unit of measurement that is specifically tied to English-speaking or American culture, adapt it to a natural equivalent from \{language\}-speaking culture, as long as doing so keeps the underlying task or question being asked exactly the same. Leave proper names of real people, organizations, products, and technical terms unchanged unless there is a well-established localized form. If nothing in the text is culturally specific, just translate it naturally. Respond with only the translation, nothing else.}
+
+\section{Filtering statistics}
+\label{app:filtering}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{l rrr}
+\toprule
+ & \multicolumn{3}{c}{Removed in step} \\
+\cmidrule(lr){2-4}
+Language & (1) Basic & (2) Lang.\ ID & (3) Sem.\ dedup. \\
+\midrule
+Belarusian & 7{,}760 & 1{,}884 & 70{,}356 \\
+Bulgarian & 8{,}188 & 2{,}603 & 69{,}209 \\
+Catalan & 10{,}289 & 1{,}675 & 68{,}036 \\
+Croatian & 4{,}227 & 12{,}467 & 63{,}306 \\
+Czech & 4{,}899 & 1{,}478 & 73{,}623 \\
+Danish & 21{,}770 & 1{,}771 & 56{,}459 \\
+Dutch & 4{,}606 & 641 & 74{,}753 \\
+English & 28{,}191 & 4 & 51{,}805 \\
+Estonian & 8{,}054 & 949 & 70{,}997 \\
+Faroese & 4{,}418 & 7{,}112 & 68{,}470 \\
+Finnish & 2{,}089 & 2{,}211 & 75{,}700 \\
+French & 20{,}876 & 722 & 58{,}402 \\
+Galician & 11{,}376 & 4{,}956 & 63{,}668 \\
+German & 9{,}359 & 1{,}236 & 69{,}405 \\
+Hungarian & 4{,}215 & 2{,}631 & 73{,}154 \\
+Icelandic & 16{,}121 & 980 & 62{,}899 \\
+Italian & 14{,}213 & 429 & 65{,}358 \\
+Luxembourgish & 2{,}579 & 1{,}719 & 75{,}702 \\
+Macedonian & 9{,}651 & 13{,}044 & 57{,}305 \\
+Norwegian Bokmål & 26{,}738 & 1{,}601 & 51{,}661 \\
+Polish & 6{,}037 & 1{,}743 & 72{,}220 \\
+Portuguese & 19{,}364 & 506 & 60{,}130 \\
+Romanian & 5{,}597 & 950 & 73{,}453 \\
+Russian & 5{,}743 & 1{,}321 & 72{,}936 \\
+Serbian (Cyrillic) & 8{,}319 & 7{,}812 & 63{,}869 \\
+Slovak & 3{,}607 & 4{,}148 & 72{,}245 \\
+Slovenian & 2{,}885 & 3{,}612 & 73{,}503 \\
+Spanish & 26{,}922 & 1{,}469 & 51{,}609 \\
+Swedish & 13{,}469 & 849 & 65{,}682 \\
+Ukrainian & 10{,}857 & 1{,}215 & 67{,}928 \\
+Albanian & 2{,}890 & 1{,}415 & 75{,}695 \\
+Bosnian & 4{,}501 & 16{,}000 & 59{,}499 \\
+Greek & 20{,}508 & 581 & 58{,}911 \\
+Irish & 5{,}940 & 2{,}878 & 71{,}182 \\
+Latvian & 7{,}119 & 483 & 72{,}398 \\
+Lithuanian & 3{,}304 & 881 & 75{,}815 \\
+Maltese & 2{,}275 & 1{,}125 & 76{,}600 \\
+Montenegrin & 3{,}786 & 14{,}634 & 61{,}580 \\
+Turkish & 11{,}126 & 351 & 68{,}523 \\
+\midrule
+\textbf{Total} & 383{,}868 & 122{,}086 & 2{,}614{,}046 \\
+\bottomrule
+\end{tabular}
+\caption{Samples removed at each filtering step, out of 100,000 generated per language. Step 3 always reduces the set to exactly 20,000.}
+\label{tab:filtering}
+\end{table}
+
+\end{document}

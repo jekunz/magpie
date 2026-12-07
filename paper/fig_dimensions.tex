@@ -1,0 +1,36 @@
+% Evaluation dimensions and how they relate to the research questions. Include with \input{fig_dimensions}.
+% Needs: amssymb (for \checkmark), booktabs, xcolor (loaded by tikz).
+% To extend: add a row \dimrow{name}{what it measures}{measure}{RQ}{\done or \planned} in the right block.
+\providecommand{\done}{\textcolor{black!75}{\checkmark}}
+\providecommand{\planned}{\textcolor{black!45}{$\circ$}}
+\providecommand{\dimrow}[5]{\raggedright #1 & \raggedright #2 & \raggedright #3 & #4 & #5 \\}
+\providecommand{\dimblock}[1]{\addlinespace[3pt]\multicolumn{5}{@{}l}{\textbf{#1}} \\\addlinespace[1pt]}
+\begin{figure*}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.17\linewidth} p{0.33\linewidth} p{0.33\linewidth} c c@{}}
+\toprule
+Dimension & What it tells us & Measure & RQ & \\
+\midrule
+\dimblock{Content: does the data contain the right requests?}
+\dimrow{Topic diversity}{how many different things are asked about}{effective number of topics (bge-m3, $k$-means)}{2, 3}{\done}
+\dimrow{Topic shift}{how far the topic mix moves from the English source}{TVD / Jensen--Shannon distance to English}{2, 4}{\done}
+\dimrow{Cultural grounding}{whose places, people and institutions appear}{local vs.\ anglophone share of entity mentions}{2, 4}{\done}
+\dimrow{Novel content}{what translation could not have contributed}{share of entities absent from the English source}{2, 4}{\done}
+\dimrow{Entity diversity}{how varied the mentioned entities are}{Hill--Shannon diversity at equal coverage}{2, 3}{\done}
+\dimrow{Regional structure}{whether related or neighbouring languages share content}{Mantel tests vs.\ geography and genealogy}{2}{\done}
+\dimblock{Form: does the text read as written in the language?}
+\dimrow{Lexical diversity}{richness of vocabulary and phrasing}{Unique-$n$ ($n$-gram type--token ratio), fixed token budget; length-matched}{1, 3, 4}{\done}
+\dimrow{Repetitiveness}{templated, formulaic text}{compression ratio}{1, 3}{\done}
+\dimrow{Translationese}{traces of translation (simplification, interference)}{native-vs.-translated classifier; translationese features}{1, 4}{\planned}
+\dimrow{Lexical quality}{whether the words and forms are correct in $\ell$}{spelling and grammar errors, non-words}{1, 3}{\planned}
+\dimrow{Language fidelity}{whether the text stays in $\ell$}{sentence-level language ID; drift into related languages}{1, 3}{\planned}
+\dimblock{Responses: does the data contain the right answers?}
+\dimrow{Factual accuracy}{whether claims are true, esp.\ about local entities}{claim verification with retrieval; manual sample}{5, 3}{\planned}
+\dimrow{Helpfulness}{whether the response serves the request}{pairwise LLM judge within topic clusters}{5}{\planned}
+\dimrow{Translation errors}{what translation and localization break}{error rate of $\tau_\ell$, $\sigma_\ell$ on a sample}{5, 4}{\planned}
+\bottomrule
+\end{tabular}
+\caption{Evaluation dimensions, grouped by the question they answer about a dataset (\S\ref{sec:framework}). Every dimension is compared across native, translated and localized data and analysed along resourcedness (RQ3). \done{} = reported here, \planned{} = planned.}
+\label{fig:dimensions}
+\end{figure*}

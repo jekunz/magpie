@@ -1,0 +1,451 @@
+% Standalone collection of the syntactic-template example figures; the figure code is copied from fig_tplex_*.tex with shortened captions.
+% Compile with XeLaTeX or LuaLaTeX (fontspec; Cyrillic and Greek need a font that covers them), e.g. tectonic templates_examples.tex
+\documentclass[11pt,twocolumn]{article}
+\usepackage[a4paper,textwidth=16cm,columnsep=0.6cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+% Set the figures in sequence (not as floats), each one unbroken, so the columns fill up.
+\makeatletter
+\renewenvironment{figure}[1][]{\par\noindent\begin{minipage}{\columnwidth}\def\@captype{figure}}{\end{minipage}\par\vspace{1.8em}}
+\makeatother
+\providecommand{\tw}[2]{{\setlength{\fboxsep}{0.8pt}\colorbox{#1}{\strut #2}}}
+\providecommand{\tplkey}[3]{{\setlength{\fboxsep}{0.8pt}\colorbox{#1}{\fontsize{5.5}{6}\selectfont\sffamily\vphantom{Ag}#2}\,{\fontsize{5.5}{6}\selectfont\sffamily #3}}}
+\definecolor{tplA}{RGB}{255,213,140}
+\definecolor{tplB}{RGB}{166,214,255}
+\definecolor{tplC}{RGB}{215,190,245}
+\raggedbottom
+\begin{document}
+\twocolumn[{\centering\large\textbf{Syntactic templates in translated and native instructions}\par\vspace{0.5em}
+\normalsize\parbox{0.92\textwidth}{One figure per language (33 languages with a Stanza model; Serbian is left out because its data is in Cyrillic and the Stanza model is Latin-only). Templates are POS 6-grams over word tags (PUNCT and SYM removed), computed on 72k word tags of length-matched instructions per set, following Shaib et al. (2024). Each panel lists three of the set's most frequent templates (shifted variants of a more frequent template are skipped) with the share of instructions in the set that contain them, followed by sampled instructions with the matches highlighted. The top panel of each figure shows translated, the bottom panel native instructions. Only matches that read as six whole words and stay within one sentence are highlighted; longer instructions are cut after the sentence with the last match ([…]). Examples for Danish, German, Italian and Swedish were chosen by hand, all others automatically.}\par\vspace{1.5em}}]
+% Albanian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{VERB PART VERB NOUN ADJ DET}{30\%}\hspace{0.4em}\tplkey{tplB}{PRON INTJ VERB PART PRON VERB}{14\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADJ DET NOUN ADP NOUN}{13\%}\par\vspace{2pt}
+\tw{tplB}{hej~}\allowbreak\tw{tplB}{a~}\allowbreak\tw{tplB}{mund~}\allowbreak\tw{tplB}{të~}\allowbreak\tw{tplB}{më~}\allowbreak\tw{tplB}{përmbledhësh} \tw{tplC}{pikëdhënësit~}\allowbreak\tw{tplC}{kryesorë~}\allowbreak\tw{tplC}{të~}\allowbreak\tw{tplC}{tërmetit~}\allowbreak\tw{tplC}{në~}\allowbreak\tw{tplC}{Nepal} në prill 2015? […]\par\vspace{3pt}sigurisht, \tw{tplA}{mund~}\allowbreak\tw{tplA}{të~}\allowbreak\tw{tplA}{përmblidhni~}\allowbreak\tw{tplA}{pikat~}\allowbreak\tw{tplA}{kryesore~}\allowbreak\tw{tplA}{të} raportit Mitchell mbi dopingun në bejsboll?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{ADP NOUN DET NOUN ADP NOUN}{3\%}\hspace{0.4em}\tplkey{tplB}{DET NOUN ADP ADJ ADP NOUN}{2\%}\hspace{0.4em}\tplkey{tplC}{DET NOUN DET ADJ ADP NOUN}{2\%}\par\vspace{2pt}
+pershendet! a ke informacion per \tw{tplA}{keto~}\allowbreak\tw{tplA}{vitet~}\allowbreak\tw{tplA}{e~}\allowbreak\tw{tplA}{ndertimit~}\allowbreak\tw{tplA}{te~}\allowbreak\tw{tplA}{kishes} se Voskopoje, dhe a mund te me ndihmosh te gjendem \tw{tplB}{nje~}\allowbreak\tw{tplB}{karte~}\allowbreak\tw{tplB}{te~}\allowbreak\tw{tplB}{vjetër~}\allowbreak\tw{tplB}{me~}\allowbreak\tw{tplB}{pamjen} e saj?\par\vspace{3pt}ktheju mua \tw{tplC}{nje~}\allowbreak\tw{tplC}{peme~}\allowbreak\tw{tplC}{e~}\allowbreak\tw{tplC}{shkurtër~}\allowbreak\tw{tplC}{me~}\allowbreak\tw{tplC}{rime} nga Fredi File.
+\par
+\caption{Albanian.}
+\label{fig:tplex-sq}
+\end{figure}
+
+% Belarusian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{SCONJ VERB PRON VERB ADJ NOUN}{42\%}\hspace{0.4em}\tplkey{tplB}{VERB ADJ NOUN NOUN ADP NOUN}{12\%}\hspace{0.4em}\tplkey{tplC}{INTJ SCONJ VERB PRON VERB PRON}{7\%}\par\vspace{2pt}
+гэй, \tw{tplA}{ці~}\allowbreak\tw{tplA}{можаш~}\allowbreak\tw{tplA}{ты~}\allowbreak\tw{tplA}{падсумаваць~}\allowbreak\tw{tplA}{асноўныя~}\allowbreak\tw{tplA}{моманты} нядаўняга зрыву зерневай здзелкі Украіны, а таксама \tw{tplB}{прапанаваць~}\allowbreak\tw{tplB}{надзейныя~}\allowbreak\tw{tplB}{крыніцы~}\allowbreak\tw{tplB}{навін~}\allowbreak\tw{tplB}{для~}\allowbreak\tw{tplB}{адсочвання} абнаўленняў? […]\par\vspace{3pt}\tw{tplC}{гэй,~}\allowbreak\tw{tplC}{ці~}\allowbreak\tw{tplC}{можаш~}\allowbreak\tw{tplC}{ты~}\allowbreak\tw{tplC}{зрабіць~}\allowbreak\tw{tplC}{мне} рэзюмэ гэтай артыкула? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{ADJ NOUN ADP NOUN ADP NOUN}{2\%}\hspace{0.4em}\tplkey{tplB}{NOUN ADP NOUN ADP ADJ NOUN}{1\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADP NOUN NOUN ADP NOUN}{1\%}\par\vspace{2pt}
+падказi, як напiсаць матывацыйнае \tw{tplC}{пiсьмо~}\allowbreak\tw{tplC}{на~}\allowbreak\tw{tplC}{канкурс~}\allowbreak\tw{tplC}{грантаў~}\allowbreak\tw{tplC}{для~}\allowbreak\tw{tplC}{даследаваннiў} псiхалогii? мае даследаванне пра ўплыў \tw{tplA}{сацыяльных~}\allowbreak\tw{tplA}{сетак~}\allowbreak\tw{tplA}{на~}\allowbreak\tw{tplA}{адносіны~}\allowbreak\tw{tplA}{між~}\allowbreak\tw{tplA}{людзьмі}.\par\vspace{3pt}падгледзь табель тарыфаў “\tw{tplB}{Белтэлекам”~}\allowbreak\tw{tplB}{на~}\allowbreak\tw{tplB}{інтэрнэт~}\allowbreak\tw{tplB}{для~}\allowbreak\tw{tplB}{фізічных~}\allowbreak\tw{tplB}{асоб}.
+\par
+\caption{Belarusian.}
+\label{fig:tplex-be}
+\end{figure}
+
+% Bulgarian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{VERB PART AUX VERB ADJ NOUN}{39\%}\hspace{0.4em}\tplkey{tplB}{VERB ADJ NOUN ADP NOUN ADP}{25\%}\hspace{0.4em}\tplkey{tplC}{INTJ VERB PART AUX PRON VERB}{19\%}\par\vspace{2pt}
+\tw{tplC}{Здравей,~}\allowbreak\tw{tplC}{можеш~}\allowbreak\tw{tplC}{ли~}\allowbreak\tw{tplC}{да~}\allowbreak\tw{tplC}{ми~}\allowbreak\tw{tplC}{обобщиш} последния епизод на Severance? Знам, че завърши с клифенгър, но ми \tw{tplB}{трябват~}\allowbreak\tw{tplB}{основните~}\allowbreak\tw{tplB}{моменти,~}\allowbreak\tw{tplB}{без~}\allowbreak\tw{tplB}{спойлери~}\allowbreak\tw{tplB}{за} теории, моля.\par\vspace{3pt}\tw{tplA}{Трябва~}\allowbreak\tw{tplA}{ли~}\allowbreak\tw{tplA}{да~}\allowbreak\tw{tplA}{използваме~}\allowbreak\tw{tplA}{слънцезащитен~}\allowbreak\tw{tplA}{крем} дори в облачни дни? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{INTJ VERB PART AUX PRON VERB}{11\%}\hspace{0.4em}\tplkey{tplB}{NOUN ADP NOUN ADP NOUN ADP}{5\%}\hspace{0.4em}\tplkey{tplC}{NOUN VERB PART AUX PRON VERB}{7\%}\par\vspace{2pt}
+\tw{tplA}{Пе,~}\allowbreak\tw{tplA}{може~}\allowbreak\tw{tplA}{ли~}\allowbreak\tw{tplA}{да~}\allowbreak\tw{tplA}{ми~}\allowbreak\tw{tplA}{направиш} \tw{tplB}{резюме~}\allowbreak\tw{tplB}{на~}\allowbreak\tw{tplB}{новината~}\allowbreak\tw{tplB}{за~}\allowbreak\tw{tplB}{избориетé~}\allowbreak\tw{tplB}{в} Турция? […]\par\vspace{3pt}песни на Силер, нещо ново излязло от последните \tw{tplC}{месеци,~}\allowbreak\tw{tplC}{можеш~}\allowbreak\tw{tplC}{ли~}\allowbreak\tw{tplC}{да~}\allowbreak\tw{tplC}{ми~}\allowbreak\tw{tplC}{препоръчаш}?
+\par
+\caption{Bulgarian.}
+\label{fig:tplex-bg}
+\end{figure}
+
+% Catalan
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{DET NOUN ADJ ADP DET NOUN}{39\%}\hspace{0.4em}\tplkey{tplB}{PRON AUX VERB DET NOUN ADJ}{22\%}\hspace{0.4em}\tplkey{tplC}{INTJ AUX VERB DET NOUN ADJ}{18\%}\par\vspace{2pt}
+\tw{tplB}{ei,~}\allowbreak\tw{tplB}{pots~}\allowbreak\tw{tplB}{resumir~}\allowbreak\tw{tplB}{els~}\allowbreak\tw{tplB}{punts~}\allowbreak\tw{tplB}{principals} de l'article sobre \tw{tplA}{els~}\allowbreak\tw{tplA}{canvis~}\allowbreak\tw{tplA}{proposats~}\allowbreak\tw{tplA}{a~}\allowbreak\tw{tplA}{les~}\allowbreak\tw{tplA}{lleis} d'arrendament del Regne Unit? […]\par\vspace{3pt}\tw{tplC}{Ei,~}\allowbreak\tw{tplC}{pots~}\allowbreak\tw{tplC}{resumir~}\allowbreak\tw{tplC}{els~}\allowbreak\tw{tplC}{punts~}\allowbreak\tw{tplC}{principals} de l'acord del Brexit com si tingués 5 anys?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{VERB DET NOUN ADP DET NOUN}{14\%}\hspace{0.4em}\tplkey{tplB}{ADP DET NOUN ADP DET NOUN}{12\%}\hspace{0.4em}\tplkey{tplC}{VERB DET NOUN ADP NOUN ADP}{8\%}\par\vspace{2pt}
+epuc tu \tw{tplC}{traduir~}\allowbreak\tw{tplC}{aquest~}\allowbreak\tw{tplC}{text~}\allowbreak\tw{tplC}{de~}\allowbreak\tw{tplC}{català~}\allowbreak\tw{tplC}{a} llenguatge de signes francès? és un fragment \tw{tplB}{sobre~}\allowbreak\tw{tplB}{la~}\allowbreak\tw{tplB}{història~}\allowbreak\tw{tplB}{de~}\allowbreak\tw{tplB}{la~}\allowbreak\tw{tplB}{sardana}.\par\vspace{3pt}com a máxim, \tw{tplA}{né'm~}\allowbreak\tw{tplA}{un~}\allowbreak\tw{tplA}{haiku~}\allowbreak\tw{tplA}{sobre~}\allowbreak\tw{tplA}{els~}\allowbreak\tw{tplA}{teleférics} de Montserrat?
+\par
+\caption{Catalan.}
+\label{fig:tplex-ca}
+\end{figure}
+
+% Croatian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ VERB PART VERB ADJ NOUN}{19\%}\hspace{0.4em}\tplkey{tplB}{ADV VERB PART VERB ADJ NOUN}{17\%}\hspace{0.4em}\tplkey{tplC}{VERB PART PRON VERB ADJ NOUN}{6\%}\par\vspace{2pt}
+\tw{tplA}{hej,~}\allowbreak\tw{tplA}{možeš~}\allowbreak\tw{tplA}{li~}\allowbreak\tw{tplA}{sažeti~}\allowbreak\tw{tplA}{nedavnu~}\allowbreak\tw{tplA}{kontroverzu} oko kratkih videozapisa na TikToku s izraelskim taocima? i \tw{tplC}{možeš~}\allowbreak\tw{tplC}{li~}\allowbreak\tw{tplC}{se~}\allowbreak\tw{tplC}{držati~}\allowbreak\tw{tplC}{potvrđenih~}\allowbreak\tw{tplC}{činjenica}, bez spekulacija.\par\vspace{3pt}\tw{tplB}{bok,~}\allowbreak\tw{tplB}{možeš~}\allowbreak\tw{tplB}{li~}\allowbreak\tw{tplB}{sažeti~}\allowbreak\tw{tplB}{glavne~}\allowbreak\tw{tplB}{točke} teorije multiverzuma jednostavnim riječima?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{PRON VERB DET NOUN ADP ADJ}{3\%}\hspace{0.4em}\tplkey{tplB}{ADJ NOUN ADP NOUN ADP NOUN}{2\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADP NOUN ADP ADJ NOUN}{2\%}\par\vspace{2pt}
+ali mozes \tw{tplA}{mi~}\allowbreak\tw{tplA}{prevest~}\allowbreak\tw{tplA}{ovaj~}\allowbreak\tw{tplA}{tekst~}\allowbreak\tw{tplA}{na~}\allowbreak\tw{tplA}{engleski}, a da zvuci prirodno, a ne kao da ga je stroj napravio?   I zapovjedi mi koje najbolje odgovaraju za \tw{tplC}{korištenje~}\allowbreak\tw{tplC}{s~}\allowbreak\tw{tplC}{videopokretom~}\allowbreak\tw{tplC}{u~}\allowbreak\tw{tplC}{TikTok~}\allowbreak\tw{tplC}{nastavu}?\par\vspace{3pt}kad su \tw{tplB}{sljedeći~}\allowbreak\tw{tplB}{koncerti~}\allowbreak\tw{tplB}{od~}\allowbreak\tw{tplB}{jala~}\allowbreak\tw{tplB}{u~}\allowbreak\tw{tplB}{zagrebu} il blizu?
+\par
+\caption{Croatian.}
+\label{fig:tplex-hr}
+\end{figure}
+
+% Czech
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ VERB AUX VERB ADJ NOUN}{22\%}\hspace{0.4em}\tplkey{tplB}{INTJ VERB AUX PRON VERB ADJ}{6\%}\hspace{0.4em}\tplkey{tplC}{VERB ADJ NOUN NOUN ADP NOUN}{6\%}\par\vspace{2pt}
+\tw{tplA}{Ahoj,~}\allowbreak\tw{tplA}{mohl~}\allowbreak\tw{tplA}{bys~}\allowbreak\tw{tplA}{shrnout~}\allowbreak\tw{tplA}{hlavní~}\allowbreak\tw{tplA}{body} z nedávného článku o tom, že James Webbův teleskop \tw{tplC}{našel~}\allowbreak\tw{tplC}{potenciální~}\allowbreak\tw{tplC}{známky~}\allowbreak\tw{tplC}{života~}\allowbreak\tw{tplC}{v~}\allowbreak\tw{tplC}{atmosféře} exoplanety? […]\par\vspace{3pt}\tw{tplB}{Ahoj,~}\allowbreak\tw{tplB}{mohl~}\allowbreak\tw{tplB}{bys~}\allowbreak\tw{tplB}{mi~}\allowbreak\tw{tplB}{shrnout~}\allowbreak\tw{tplB}{hlavní} body z tohoto článku?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{NOUN ADP ADJ NOUN ADP NOUN}{2\%}\hspace{0.4em}\tplkey{tplB}{VERB VERB PRON ADJ NOUN ADP}{2\%}\hspace{0.4em}\tplkey{tplC}{VERB VERB PRON DET NOUN ADP}{2\%}\par\vspace{2pt}
+\tw{tplB}{prosím,~}\allowbreak\tw{tplB}{najdi~}\allowbreak\tw{tplB}{mi~}\allowbreak\tw{tplB}{nejlevnější~}\allowbreak\tw{tplB}{letenky~}\allowbreak\tw{tplB}{z} Prahy do Budapešti na příští víkend, a jestli to půjde, tak i nějaký \tw{tplA}{tip~}\allowbreak\tw{tplA}{na~}\allowbreak\tw{tplA}{hezký~}\allowbreak\tw{tplA}{hostel~}\allowbreak\tw{tplA}{v~}\allowbreak\tw{tplA}{centru}?\par\vspace{3pt}\tw{tplC}{prosím~}\allowbreak\tw{tplC}{udělej~}\allowbreak\tw{tplC}{mi~}\allowbreak\tw{tplC}{nějakej~}\allowbreak\tw{tplC}{jmél~}\allowbreak\tw{tplC}{s} vajčákem na snídani, dík. […]
+\par
+\caption{Czech.}
+\label{fig:tplex-cs}
+\end{figure}
+
+% Danish
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ AUX PRON VERB NOUN ADP}{36\%}\hspace{0.4em}\tplkey{tplB}{INTJ AUX PRON VERB DET ADJ}{17\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADP DET ADJ NOUN ADP}{12\%}\par\vspace{2pt}
+\tw{tplB}{hej~}\allowbreak\tw{tplB}{kan~}\allowbreak\tw{tplB}{du~}\allowbreak\tw{tplB}{opsummere~}\allowbreak\tw{tplB}{de~}\allowbreak\tw{tplB}{nuværende} \tw{tplC}{spændinger~}\allowbreak\tw{tplC}{i~}\allowbreak\tw{tplC}{Det~}\allowbreak\tw{tplC}{Sydkinesiske~}\allowbreak\tw{tplC}{Hav~}\allowbreak\tw{tplC}{for} mig, i simple termer?\par\vspace{3pt}\tw{tplA}{hej~}\allowbreak\tw{tplA}{kan~}\allowbreak\tw{tplA}{du~}\allowbreak\tw{tplA}{opsummere~}\allowbreak\tw{tplA}{hovedpunkterne~}\allowbreak\tw{tplA}{i} Fury Road filmen i 5 punktopstillinger?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{INTJ AUX PRON ADV ADV VERB}{6\%}\hspace{0.4em}\tplkey{tplB}{VERB PRON DET ADJ NOUN ADP}{4\%}\hspace{0.4em}\tplkey{tplC}{PRON AUX DET ADJ NOUN PART}{4\%}\par\vspace{2pt}
+\tw{tplC}{hvad~}\allowbreak\tw{tplC}{er~}\allowbreak\tw{tplC}{den~}\allowbreak\tw{tplC}{hurtigste~}\allowbreak\tw{tplC}{måde~}\allowbreak\tw{tplC}{at} riste kastanjer i ovnen? og \tw{tplB}{har~}\allowbreak\tw{tplB}{du~}\allowbreak\tw{tplB}{en~}\allowbreak\tw{tplB}{god~}\allowbreak\tw{tplB}{opskrift~}\allowbreak\tw{tplB}{på} kastanjemos?\par\vspace{3pt}\tw{tplA}{hej,~}\allowbreak\tw{tplA}{kan~}\allowbreak\tw{tplA}{du~}\allowbreak\tw{tplA}{lige~}\allowbreak\tw{tplA}{hurtigt~}\allowbreak\tw{tplA}{opsummere} den nyeste artikel om dansk politik fra DR Nyheder?
+\par
+\caption{Danish.}
+\label{fig:tplex-da}
+\end{figure}
+
+% Dutch
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{PRON DET ADJ NOUN ADP DET}{42\%}\hspace{0.4em}\tplkey{tplB}{NOUN ADP DET NOUN ADP DET}{12\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADP DET ADJ NOUN ADP}{11\%}\par\vspace{2pt}
+hallo, kun \tw{tplA}{je~}\allowbreak\tw{tplA}{de~}\allowbreak\tw{tplA}{belangrijkste~}\allowbreak\tw{tplA}{punten~}\allowbreak\tw{tplA}{van~}\allowbreak\tw{tplA}{het} volgende artikel samenvatten? [\tw{tplC}{URL~}\allowbreak\tw{tplC}{van~}\allowbreak\tw{tplC}{een~}\allowbreak\tw{tplC}{NYTimes~}\allowbreak\tw{tplC}{artikel~}\allowbreak\tw{tplC}{over} de laatste renteverhoging]\par\vspace{3pt}hey, kun je dat artikel voor me samenvatten? [\tw{tplB}{URL~}\allowbreak\tw{tplB}{naar~}\allowbreak\tw{tplB}{een~}\allowbreak\tw{tplB}{nieuwsartikel~}\allowbreak\tw{tplB}{over~}\allowbreak\tw{tplB}{een} recente mislukte ruimtelancering]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{ADP DET NOUN ADP DET NOUN}{8\%}\hspace{0.4em}\tplkey{tplB}{DET ADJ NOUN ADP DET NOUN}{6\%}\hspace{0.4em}\tplkey{tplC}{DET NOUN ADP DET ADJ NOUN}{4\%}\par\vspace{2pt}
+zouden jullie misschien een korte samenvatting kunnen geven \tw{tplA}{over~}\allowbreak\tw{tplA}{de~}\allowbreak\tw{tplA}{impact~}\allowbreak\tw{tplA}{van~}\allowbreak\tw{tplA}{de~}\allowbreak\tw{tplA}{introductie} van \tw{tplC}{de~}\allowbreak\tw{tplC}{euro~}\allowbreak\tw{tplC}{op~}\allowbreak\tw{tplC}{de~}\allowbreak\tw{tplC}{Griekse~}\allowbreak\tw{tplC}{economie}? […]\par\vspace{3pt}doen alsof je piet heemstra bent en schrijf \tw{tplB}{een~}\allowbreak\tw{tplB}{korte~}\allowbreak\tw{tplB}{rijm~}\allowbreak\tw{tplB}{over~}\allowbreak\tw{tplB}{het~}\allowbreak\tw{tplB}{weer}.
+\par
+\caption{Dutch.}
+\label{fig:tplex-nl}
+\end{figure}
+
+% Estonian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ ADV AUX ADV VERB ADJ}{17\%}\hspace{0.4em}\tplkey{tplB}{INTJ ADV AUX ADV VERB NOUN}{8\%}\hspace{0.4em}\tplkey{tplC}{ADV VERB NOUN ADJ NOUN NOUN}{7\%}\par\vspace{2pt}
+\tw{tplA}{Tere,~}\allowbreak\tw{tplA}{kas~}\allowbreak\tw{tplA}{saaksid~}\allowbreak\tw{tplA}{kokku~}\allowbreak\tw{tplA}{võtta~}\allowbreak\tw{tplA}{viimased} uudised ISS-ist, ainult olulise info?\par\vspace{3pt}\tw{tplB}{Tere,~}\allowbreak\tw{tplB}{kas~}\allowbreak\tw{tplB}{saaksid~}\allowbreak\tw{tplB}{kokku~}\allowbreak\tw{tplB}{võtta~}\allowbreak\tw{tplB}{kohtuasja} Sheldon v. […]\par\vspace{3pt}Tere, kas saaksid \tw{tplC}{kokku~}\allowbreak\tw{tplC}{võtta~}\allowbreak\tw{tplC}{artikli~}\allowbreak\tw{tplC}{peamised~}\allowbreak\tw{tplC}{punktid~}\allowbreak\tw{tplC}{aadressil} [URL]? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{ADV AUX PRON VERB ADJ NOUN}{4\%}\hspace{0.4em}\tplkey{tplB}{INTJ ADV PRON AUX PRON VERB}{4\%}\hspace{0.4em}\tplkey{tplC}{INTJ ADV PRON VERB PRON VERB}{4\%}\par\vspace{2pt}
+\tw{tplC}{tere,~}\allowbreak\tw{tplC}{kas~}\allowbreak\tw{tplC}{sa~}\allowbreak\tw{tplC}{oskad~}\allowbreak\tw{tplC}{mulle~}\allowbreak\tw{tplC}{rääkida} eesti kirjanduse kuldaajast?\par\vspace{3pt}tere, \tw{tplA}{kas~}\allowbreak\tw{tplA}{saaksid~}\allowbreak\tw{tplA}{mulle~}\allowbreak\tw{tplA}{kirjutada~}\allowbreak\tw{tplA}{naljaka~}\allowbreak\tw{tplA}{salmi} maiustest ja kutsikast?\par\vspace{3pt}\tw{tplB}{tere,~}\allowbreak\tw{tplB}{kas~}\allowbreak\tw{tplB}{sa~}\allowbreak\tw{tplB}{saaksid~}\allowbreak\tw{tplB}{mulle~}\allowbreak\tw{tplB}{kirjutada} lühikese tervitusteksti sõbra sünnipäevaks, ta armastab tsitaate Mark Twainilt?
+\par
+\caption{Estonian.}
+\label{fig:tplex-et}
+\end{figure}
+
+% Faroese
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{VERB AUX PRON VERB PRON NOUN}{11\%}\hspace{0.4em}\tplkey{tplB}{NOUN ADP NOUN ADP NOUN ADP}{5\%}\hspace{0.4em}\tplkey{tplC}{VERB AUX PRON VERB NOUN ADP}{6\%}\par\vspace{2pt}
+\tw{tplA}{hey,~}\allowbreak\tw{tplA}{kanst~}\allowbreak\tw{tplA}{tú~}\allowbreak\tw{tplA}{summarisera~}\allowbreak\tw{tplA}{teir~}\allowbreak\tw{tplA}{týdningarmestu} punktini í nýggjastu \tw{tplB}{IPCC-rapportinum~}\allowbreak\tw{tplB}{um~}\allowbreak\tw{tplB}{klimatabreytingar,~}\allowbreak\tw{tplB}{við~}\allowbreak\tw{tplB}{fokus~}\allowbreak\tw{tplB}{á} ávirkanir fyri strandarøki? […]\par\vspace{3pt}\tw{tplC}{Hey,~}\allowbreak\tw{tplC}{kunnu~}\allowbreak\tw{tplC}{tú~}\allowbreak\tw{tplC}{summariseraða~}\allowbreak\tw{tplC}{høvuðspunkturnar~}\allowbreak\tw{tplC}{í} Keeling-Currie supercooling paperinum? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{AUX PRON VERB DET NOUN ADP}{4\%}\hspace{0.4em}\tplkey{tplB}{VERB DET ADJ NOUN ADP NOUN}{3\%}\hspace{0.4em}\tplkey{tplC}{PRON AUX VERB DET NOUN ADP}{3\%}\par\vspace{2pt}
+hugsa tú, \tw{tplC}{tú~}\allowbreak\tw{tplC}{skalt~}\allowbreak\tw{tplC}{skriva~}\allowbreak\tw{tplC}{eina~}\allowbreak\tw{tplC}{orðalisti~}\allowbreak\tw{tplC}{yvir} føroyskar fuglanavn, og so \tw{tplA}{skalt~}\allowbreak\tw{tplA}{tú~}\allowbreak\tw{tplA}{seta~}\allowbreak\tw{tplA}{eina~}\allowbreak\tw{tplA}{týðing~}\allowbreak\tw{tplA}{á} onnur tungumál, helst ensk.\par\vspace{3pt}Terað, \tw{tplB}{skriva~}\allowbreak\tw{tplB}{ein~}\allowbreak\tw{tplB}{stutt~}\allowbreak\tw{tplB}{samanummettaling~}\allowbreak\tw{tplB}{av~}\allowbreak\tw{tplB}{“Rótarbeindini}” eftir Jørgen Niclasen. […]
+\par
+\caption{Faroese.}
+\label{fig:tplex-fo}
+\end{figure}
+
+% Finnish
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ AUX VERB NOUN NOUN NOUN}{7\%}\hspace{0.4em}\tplkey{tplB}{INTJ AUX VERB PRON NOUN NOUN}{7\%}\hspace{0.4em}\tplkey{tplC}{INTJ AUX VERB ADJ NOUN NOUN}{4\%}\par\vspace{2pt}
+\tw{tplC}{hei,~}\allowbreak\tw{tplC}{voisitko~}\allowbreak\tw{tplC}{tiivistää~}\allowbreak\tw{tplC}{nykyisen~}\allowbreak\tw{tplC}{TikTok-keskustelun~}\allowbreak\tw{tplC}{pääkohdat} keskittyen tietoturvaongelmiin?\par\vspace{3pt}\tw{tplB}{hei,~}\allowbreak\tw{tplB}{voisitko~}\allowbreak\tw{tplB}{tiivistää~}\allowbreak\tw{tplB}{minulle~}\allowbreak\tw{tplB}{suolamarssin~}\allowbreak\tw{tplB}{pääkohdat}? […]\par\vspace{3pt}\tw{tplA}{hei,~}\allowbreak\tw{tplA}{voitko~}\allowbreak\tw{tplA}{tiivistää~}\allowbreak\tw{tplA}{artikkelin~}\allowbreak\tw{tplA}{pääkohdat~}\allowbreak\tw{tplA}{osoitteessa} [linkki hieman tekniseen artikkeliin proteiinien laskostumisesta]? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{AUX VERB PRON ADJ NOUN NOUN}{1\%}\hspace{0.4em}\tplkey{tplB}{PRON NOUN AUX VERB NOUN NOUN}{1\%}\hspace{0.4em}\tplkey{tplC}{AUX VERB PRON ADJ NOUN PRON}{1\%}\par\vspace{2pt}
+työkaluja paljon, \tw{tplB}{mitä~}\allowbreak\tw{tplB}{kirjastot~}\allowbreak\tw{tplB}{kannattais~}\allowbreak\tw{tplB}{tutkia~}\allowbreak\tw{tplB}{koneoppimisen~}\allowbreak\tw{tplB}{perusteiden} opiskeluun?\par\vspace{3pt}Kiitos et \tw{tplA}{voisitko~}\allowbreak\tw{tplA}{etsiä~}\allowbreak\tw{tplA}{mulle~}\allowbreak\tw{tplA}{hyviä~}\allowbreak\tw{tplA}{reseptejä~}\allowbreak\tw{tplA}{lakritsilla} maustettuihin suklaamousseihin?\par\vspace{3pt}mitä hedelmiä nyt on sesongissa Suomessa? ja \tw{tplC}{voisitko~}\allowbreak\tw{tplC}{ehdottaa~}\allowbreak\tw{tplC}{jotain~}\allowbreak\tw{tplC}{helppoa~}\allowbreak\tw{tplC}{reseptiä~}\allowbreak\tw{tplC}{niillä}?
+\par
+\caption{Finnish.}
+\label{fig:tplex-fi}
+\end{figure}
+
+% French
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{DET NOUN ADJ ADP DET NOUN}{34\%}\hspace{0.4em}\tplkey{tplB}{ADP DET NOUN ADP DET NOUN}{28\%}\hspace{0.4em}\tplkey{tplC}{INTJ VERB PRON VERB DET NOUN}{34\%}\par\vspace{2pt}
+Salut, peux-tu rapidement résumer les principaux points \tw{tplB}{de~}\allowbreak\tw{tplB}{la~}\allowbreak\tw{tplB}{loi~}\allowbreak\tw{tplB}{sur~}\allowbreak\tw{tplB}{la~}\allowbreak\tw{tplB}{réduction} de l'inflation et \tw{tplA}{son~}\allowbreak\tw{tplA}{impact~}\allowbreak\tw{tplA}{potentiel~}\allowbreak\tw{tplA}{sur~}\allowbreak\tw{tplA}{mes~}\allowbreak\tw{tplA}{impôts} ?\par\vspace{3pt}\tw{tplC}{Salut,~}\allowbreak\tw{tplC}{peux-tu~}\allowbreak\tw{tplC}{réécrire~}\allowbreak\tw{tplC}{ce~}\allowbreak\tw{tplC}{courriel} pour qu'il soit plus… soigné ? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{DET NOUN ADP DET NOUN ADP}{23\%}\hspace{0.4em}\tplkey{tplB}{PRON VERB PRON VERB DET NOUN}{19\%}\hspace{0.4em}\tplkey{tplC}{VERB PRON PRON VERB DET NOUN}{16\%}\par\vspace{2pt}
+\tw{tplB}{tu~}\allowbreak\tw{tplB}{pourrais~}\allowbreak\tw{tplB}{me~}\allowbreak\tw{tplB}{faire~}\allowbreak\tw{tplB}{un~}\allowbreak\tw{tplB}{résumé} des grandes batailles de la Révolution française, genre \tw{tplA}{une~}\allowbreak\tw{tplA}{liste~}\allowbreak\tw{tplA}{avec~}\allowbreak\tw{tplA}{quelques~}\allowbreak\tw{tplA}{phrases~}\allowbreak\tw{tplA}{pour} chaque ?\par\vspace{3pt}\tw{tplC}{peut~}\allowbreak\tw{tplC}{tu~}\allowbreak\tw{tplC}{me~}\allowbreak\tw{tplC}{trouver~}\allowbreak\tw{tplC}{des~}\allowbreak\tw{tplC}{recettes} de pâtisserie faciles avec de la rhubarbe?
+\par
+\caption{French.}
+\label{fig:tplex-fr}
+\end{figure}
+
+% Galician
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{DET NOUN ADJ ADP DET NOUN}{33\%}\hspace{0.4em}\tplkey{tplB}{ADP DET NOUN ADP DET NOUN}{17\%}\hspace{0.4em}\tplkey{tplC}{NOUN AUX VERB DET NOUN ADJ}{18\%}\par\vspace{2pt}
+\tw{tplC}{ola,~}\allowbreak\tw{tplC}{podes~}\allowbreak\tw{tplC}{resumir~}\allowbreak\tw{tplC}{os~}\allowbreak\tw{tplC}{puntos~}\allowbreak\tw{tplC}{principais} do novo Gemini de DeepMind?\par\vspace{3pt}hai \tw{tplA}{algúns~}\allowbreak\tw{tplA}{podcasts~}\allowbreak\tw{tplA}{bos~}\allowbreak\tw{tplA}{sobre~}\allowbreak\tw{tplA}{a~}\allowbreak\tw{tplA}{historia} do perfume e da fragancia?\par\vspace{3pt}Ei, poderías resumir os argumentos clave dese artigo de opinión do NYT \tw{tplB}{sobre~}\allowbreak\tw{tplB}{a~}\allowbreak\tw{tplB}{sentenza~}\allowbreak\tw{tplB}{sobre~}\allowbreak\tw{tplB}{a~}\allowbreak\tw{tplB}{condonación} de préstamos estudantís, o de Jamelle Bouie? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{ADP DET NOUN ADP DET NOUN}{16\%}\hspace{0.4em}\tplkey{tplB}{VERB DET NOUN ADP DET NOUN}{12\%}\hspace{0.4em}\tplkey{tplC}{AUX VERB PRON DET NOUN ADP}{10\%}\par\vspace{2pt}
+ola! podes contarme un conto curto \tw{tplA}{para~}\allowbreak\tw{tplA}{os~}\allowbreak\tw{tplA}{nenos,~}\allowbreak\tw{tplA}{sobre~}\allowbreak\tw{tplA}{un~}\allowbreak\tw{tplA}{peixe} que quería aprender a voar? puidenche \tw{tplB}{botar~}\allowbreak\tw{tplB}{algun~}\allowbreak\tw{tplB}{detalles~}\allowbreak\tw{tplB}{sobre~}\allowbreak\tw{tplB}{o~}\allowbreak\tw{tplB}{mar}, por favor?\par\vspace{3pt}por favor, \tw{tplC}{podes~}\allowbreak\tw{tplC}{comprobar~}\allowbreak\tw{tplC}{se~}\allowbreak\tw{tplC}{a~}\allowbreak\tw{tplC}{data~}\allowbreak\tw{tplC}{de} nacemento de Rosalía de Castro é correcta en Wikipedia? […]
+\par
+\caption{Galician.}
+\label{fig:tplex-gl}
+\end{figure}
+
+% German
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ AUX PRON DET ADJ NOUN}{27\%}\hspace{0.4em}\tplkey{tplB}{DET ADJ NOUN ADP DET NOUN}{15\%}\hspace{0.4em}\tplkey{tplC}{INTJ AUX PRON PRON DET ADJ}{13\%}\par\vspace{2pt}
+\tw{tplA}{Hey,~}\allowbreak\tw{tplA}{könntest~}\allowbreak\tw{tplA}{du~}\allowbreak\tw{tplA}{die~}\allowbreak\tw{tplA}{wichtigsten~}\allowbreak\tw{tplA}{Punkte} \tw{tplB}{des~}\allowbreak\tw{tplB}{neuen~}\allowbreak\tw{tplB}{Artikels~}\allowbreak\tw{tplB}{über~}\allowbreak\tw{tplB}{den~}\allowbreak\tw{tplB}{Pilz} zusammenfassen, der Zikaden übernimmt? Ziemlich eklig, aber echt interessant lol.\par\vspace{3pt}\tw{tplC}{Hallo,~}\allowbreak\tw{tplC}{kannst~}\allowbreak\tw{tplC}{du~}\allowbreak\tw{tplC}{mir~}\allowbreak\tw{tplC}{die~}\allowbreak\tw{tplC}{wichtigsten} Punkte der Pandora Papers-Untersuchung zusammenfassen? Also, die TL;DR-Version.
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{DET ADJ NOUN ADP DET NOUN}{11\%}\hspace{0.4em}\tplkey{tplB}{AUX PRON PRON ADV DET ADJ}{10\%}\hspace{0.4em}\tplkey{tplC}{ADP DET NOUN ADP DET NOUN}{5\%}\par\vspace{2pt}
+\tw{tplB}{kannst~}\allowbreak\tw{tplB}{du~}\allowbreak\tw{tplB}{mir~}\allowbreak\tw{tplB}{vielleicht~}\allowbreak\tw{tplB}{ein~}\allowbreak\tw{tplB}{paar} gute italienische Restaurants \tw{tplC}{in~}\allowbreak\tw{tplC}{der~}\allowbreak\tw{tplC}{Nähe~}\allowbreak\tw{tplC}{von~}\allowbreak\tw{tplC}{der~}\allowbreak\tw{tplC}{Museumsinsel} zeigen? Ich hab echt Appetit auf Pasta.\par\vspace{3pt}entferne mal bitte \tw{tplA}{die~}\allowbreak\tw{tplA}{letzte~}\allowbreak\tw{tplA}{Zeile~}\allowbreak\tw{tplA}{aus~}\allowbreak\tw{tplA}{dem~}\allowbreak\tw{tplA}{Text}, den ich vorhin eingefügt hab. Danke!
+\par
+\caption{German.}
+\label{fig:tplex-de}
+\end{figure}
+
+% Greek
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{VERB AUX VERB DET ADJ NOUN}{31\%}\hspace{0.4em}\tplkey{tplB}{AUX NOUN DET ADJ NOUN DET}{20\%}\hspace{0.4em}\tplkey{tplC}{ADJ NOUN DET NOUN ADP DET}{17\%}\par\vspace{2pt}
+γεια σου, \tw{tplA}{μπορείς~}\allowbreak\tw{tplA}{να~}\allowbreak\tw{tplA}{συνοψίσεις~}\allowbreak\tw{tplA}{τα~}\allowbreak\tw{tplA}{κύρια~}\allowbreak\tw{tplA}{σημεία} της σημερινής απόφασης του \tw{tplC}{ανώτατου~}\allowbreak\tw{tplC}{δικαστηρίου~}\allowbreak\tw{tplC}{των~}\allowbreak\tw{tplC}{ΗΠΑ~}\allowbreak\tw{tplC}{για~}\allowbreak\tw{tplC}{την} άμβλωση; Βλέπω πράγματα παντού και είναι λίγο μπερδεμένο.\par\vspace{3pt}γεια σου, μπορείς \tw{tplB}{να~}\allowbreak\tw{tplB}{συνοψίσεις~}\allowbreak\tw{tplB}{τα~}\allowbreak\tw{tplB}{κύρια~}\allowbreak\tw{tplB}{σημεία~}\allowbreak\tw{tplB}{του} αγώνα Παγκοσμίου Κυπέλλου Ουκρανίας εναντίον Αργεντινής; Το έχασα.
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{VERB AUX PRON VERB DET NOUN}{18\%}\hspace{0.4em}\tplkey{tplB}{VERB AUX PRON VERB DET ADJ}{8\%}\hspace{0.4em}\tplkey{tplC}{VERB DET NOUN ADP DET NOUN}{8\%}\par\vspace{2pt}
+ξεχνάς άμα σου λέω κάτι μετά από λίγο? \tw{tplB}{πρέπει~}\allowbreak\tw{tplB}{να~}\allowbreak\tw{tplB}{σου~}\allowbreak\tw{tplB}{ξαναγράψω~}\allowbreak\tw{tplB}{το~}\allowbreak\tw{tplB}{προηγούμενο} μήνυμα για να θυμάσαι ότι ήθελα να \tw{tplC}{κάνουμε~}\allowbreak\tw{tplC}{την~}\allowbreak\tw{tplC}{έρευνα~}\allowbreak\tw{tplC}{για~}\allowbreak\tw{tplC}{το~}\allowbreak\tw{tplC}{μέλι}.\par\vspace{3pt}\tw{tplA}{ξερεις~}\allowbreak\tw{tplA}{να~}\allowbreak\tw{tplA}{μου~}\allowbreak\tw{tplA}{πεις~}\allowbreak\tw{tplA}{ποια~}\allowbreak\tw{tplA}{παιχνιδια} βγαινουν αυγουστο?
+\par
+\caption{Greek.}
+\label{fig:tplex-el}
+\end{figure}
+
+% Hungarian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{VERB VERB VERB DET ADJ NOUN}{8\%}\hspace{0.4em}\tplkey{tplB}{VERB VERB DET NOUN ADJ NOUN}{6\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADJ NOUN DET NOUN NOUN}{6\%}\par\vspace{2pt}
+\tw{tplA}{szia,~}\allowbreak\tw{tplA}{tudnál~}\allowbreak\tw{tplA}{adni~}\allowbreak\tw{tplA}{egy~}\allowbreak\tw{tplA}{gyors~}\allowbreak\tw{tplA}{összefoglalót} az Atlantic \tw{tplC}{cikk~}\allowbreak\tw{tplC}{fő~}\allowbreak\tw{tplC}{pontjairól~}\allowbreak\tw{tplC}{a~}\allowbreak\tw{tplC}{kognitív~}\allowbreak\tw{tplC}{torzításokkal} kapcsolatban? […]\par\vspace{3pt}szia, \tw{tplB}{tudnád~}\allowbreak\tw{tplB}{összefoglalni~}\allowbreak\tw{tplB}{a~}\allowbreak\tw{tplB}{világűr-szerződés~}\allowbreak\tw{tplB}{fő~}\allowbreak\tw{tplB}{pontjait}, mondjuk, egyszerű nyelven?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{VERB PRON DET ADJ NOUN VERB}{4\%}\hspace{0.4em}\tplkey{tplB}{DET ADJ NOUN DET ADJ NOUN}{3\%}\hspace{0.4em}\tplkey{tplC}{ADJ NOUN VERB DET ADJ NOUN}{2\%}\par\vspace{2pt}
+Sziasztok! \tw{tplA}{Tudnál~}\allowbreak\tw{tplA}{nekem~}\allowbreak\tw{tplA}{egy~}\allowbreak\tw{tplA}{rövid~}\allowbreak\tw{tplA}{összefoglalót~}\allowbreak\tw{tplA}{írni} \tw{tplB}{a~}\allowbreak\tw{tplB}{“Nyerő~}\allowbreak\tw{tplB}{stratégiák~}\allowbreak\tw{tplB}{a~}\allowbreak\tw{tplB}{háztáji~}\allowbreak\tw{tplB}{gazdálkodáshoz}” c. […]\par\vspace{3pt}\tw{tplC}{közlekedési~}\allowbreak\tw{tplC}{dugó~}\allowbreak\tw{tplC}{van~}\allowbreak\tw{tplC}{a~}\allowbreak\tw{tplC}{8-as~}\allowbreak\tw{tplC}{főúton} Budapest felé?
+\par
+\caption{Hungarian.}
+\label{fig:tplex-hu}
+\end{figure}
+
+% Icelandic
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{AUX PRON VERB ADV ADJ NOUN}{37\%}\hspace{0.4em}\tplkey{tplB}{ADV ADJ NOUN NOUN ADP NOUN}{6\%}\hspace{0.4em}\tplkey{tplC}{INTJ AUX PRON VERB ADV ADV}{4\%}\par\vspace{2pt}
+Hæ, \tw{tplA}{gætir~}\allowbreak\tw{tplA}{þú~}\allowbreak\tw{tplA}{tekið~}\allowbreak\tw{tplA}{saman~}\allowbreak\tw{tplA}{helstu~}\allowbreak\tw{tplA}{niðurstöður} þessarar yfirlitsgreinar um stórar tungumálalíkan?\par\vspace{3pt}Geturðu tekið \tw{tplB}{saman~}\allowbreak\tw{tplB}{helstu~}\allowbreak\tw{tplB}{atriði~}\allowbreak\tw{tplB}{samkomulagsins~}\allowbreak\tw{tplB}{frá~}\allowbreak\tw{tplB}{samferðaráfundi} fjölbreytni lífsins, COP15? […]\par\vspace{3pt}\tw{tplC}{Hæ,~}\allowbreak\tw{tplC}{gætir~}\allowbreak\tw{tplC}{þú~}\allowbreak\tw{tplC}{gefið~}\allowbreak\tw{tplC}{skammt~}\allowbreak\tw{tplC}{saman} helstu skattalegu áhrifanna af því að skipta úr sjálfstæðisstarfi yfir í hlutafélag? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{INTJ AUX PRON VERB NOUN ADP}{6\%}\hspace{0.4em}\tplkey{tplB}{AUX PRON VERB ADJ NOUN ADP}{6\%}\hspace{0.4em}\tplkey{tplC}{ADJ NOUN ADP NOUN ADP NOUN}{3\%}\par\vspace{2pt}
+\tw{tplA}{hæ,~}\allowbreak\tw{tplA}{getur~}\allowbreak\tw{tplA}{þú~}\allowbreak\tw{tplA}{útbúið~}\allowbreak\tw{tplA}{e-mail~}\allowbreak\tw{tplA}{yfir} \tw{tplC}{fyrsta~}\allowbreak\tw{tplC}{bið~}\allowbreak\tw{tplC}{um~}\allowbreak\tw{tplC}{athugun~}\allowbreak\tw{tplC}{á~}\allowbreak\tw{tplC}{bílnum}?\par\vspace{3pt}hæ nudda, \tw{tplB}{getur~}\allowbreak\tw{tplB}{þú~}\allowbreak\tw{tplB}{fundið~}\allowbreak\tw{tplB}{góðan~}\allowbreak\tw{tplB}{vef~}\allowbreak\tw{tplB}{fyrir} paintball á suðvesturlandi?
+\par
+\caption{Icelandic.}
+\label{fig:tplex-is}
+\end{figure}
+
+% Irish
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{NOUN ADP DET NOUN ADP NOUN}{25\%}\hspace{0.4em}\tplkey{tplB}{PART VERB NOUN PART NOUN ADP}{13\%}\hspace{0.4em}\tplkey{tplC}{PART NOUN DET NOUN ADP NOUN}{12\%}\par\vspace{2pt}
+a d'fhéadfá \tw{tplC}{a~}\allowbreak\tw{tplC}{choibhsiú~}\allowbreak\tw{tplC}{na~}\allowbreak\tw{tplC}{príomhphointí~}\allowbreak\tw{tplC}{den~}\allowbreak\tw{tplC}{triail} Elizabeth Holmes dom? Is \tw{tplA}{cuimhin~}\allowbreak\tw{tplA}{liom~}\allowbreak\tw{tplA}{an~}\allowbreak\tw{tplA}{nuacht~}\allowbreak\tw{tplA}{faoin~}\allowbreak\tw{tplA}{rudaí} sú beag, go príomha.\par\vspace{3pt}\tw{tplB}{An~}\allowbreak\tw{tplB}{bhféadfá~}\allowbreak\tw{tplB}{achoimre~}\allowbreak\tw{tplB}{a~}\allowbreak\tw{tplB}{dhéanamh~}\allowbreak\tw{tplB}{ar} an alt deireanach a oscláim i Safari, le do thoil?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{NOUN ADP NOUN ADP DET NOUN}{7\%}\hspace{0.4em}\tplkey{tplB}{NOUN PART NOUN ADP DET NOUN}{6\%}\hspace{0.4em}\tplkey{tplC}{ADP NOUN ADP NOUN ADP NOUN}{3\%}\par\vspace{2pt}
+cé gur \tw{tplA}{féidir~}\allowbreak\tw{tplA}{leat~}\allowbreak\tw{tplA}{liosta~}\allowbreak\tw{tplA}{de~}\allowbreak\tw{tplA}{na~}\allowbreak\tw{tplA}{ráiteora} is fearr dar \tw{tplB}{teachtaireacht~}\allowbreak\tw{tplB}{a~}\allowbreak\tw{tplB}{dhéanamh~}\allowbreak\tw{tplB}{ar~}\allowbreak\tw{tplB}{an~}\allowbreak\tw{tplB}{gclúdach} na Mara?\par\vspace{3pt}díol smaoineadh \tw{tplC}{ar~}\allowbreak\tw{tplC}{rud~}\allowbreak\tw{tplC}{ar~}\allowbreak\tw{tplC}{bith~}\allowbreak\tw{tplC}{le~}\allowbreak\tw{tplC}{freastal} ar sráidbhallaigh?
+\par
+\caption{Irish.}
+\label{fig:tplex-ga}
+\end{figure}
+
+% Italian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{VERB DET NOUN ADJ ADP DET}{35\%}\hspace{0.4em}\tplkey{tplB}{ADP DET NOUN ADP DET NOUN}{23\%}\hspace{0.4em}\tplkey{tplC}{DET ADJ NOUN ADP DET NOUN}{14\%}\par\vspace{2pt}
+c'è \tw{tplC}{una~}\allowbreak\tw{tplC}{buona~}\allowbreak\tw{tplC}{ricetta~}\allowbreak\tw{tplC}{per~}\allowbreak\tw{tplC}{le~}\allowbreak\tw{tplC}{enchiladas} di pollo, una che non sia troppo difficile \tw{tplB}{per~}\allowbreak\tw{tplB}{una~}\allowbreak\tw{tplB}{sera~}\allowbreak\tw{tplB}{durante~}\allowbreak\tw{tplB}{la~}\allowbreak\tw{tplB}{settimana}? preferibilmente meno di un'ora di tempo totale?\par\vspace{3pt}puoi \tw{tplA}{riassumere~}\allowbreak\tw{tplA}{i~}\allowbreak\tw{tplA}{punti~}\allowbreak\tw{tplA}{principali~}\allowbreak\tw{tplA}{di~}\allowbreak\tw{tplA}{questo} articolo sulla situazione politica in Sudan? [link all'articolo]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{VERB DET NOUN ADP DET NOUN}{17\%}\hspace{0.4em}\tplkey{tplB}{ADP DET NOUN ADP DET NOUN}{10\%}\hspace{0.4em}\tplkey{tplC}{AUX VERB DET NOUN ADJ ADP}{8\%}\par\vspace{2pt}
+ciao, mi \tw{tplC}{potresti~}\allowbreak\tw{tplC}{suggerire~}\allowbreak\tw{tplC}{una~}\allowbreak\tw{tplC}{ricetta~}\allowbreak\tw{tplC}{veloce~}\allowbreak\tw{tplC}{per} \tw{tplA}{fare~}\allowbreak\tw{tplA}{la~}\allowbreak\tw{tplA}{pasta~}\allowbreak\tw{tplA}{con~}\allowbreak\tw{tplA}{quel~}\allowbreak\tw{tplA}{tipo} di pesto rosso che usi tu di solito? magari con penne rigate?\par\vspace{3pt}c'è un modo per capire che prosciutto è meglio, crudo o cotto, \tw{tplB}{per~}\allowbreak\tw{tplB}{un~}\allowbreak\tw{tplB}{panino~}\allowbreak\tw{tplB}{con~}\allowbreak\tw{tplB}{la~}\allowbreak\tw{tplB}{mortadella}? sono indeciso!
+\par
+\caption{Italian.}
+\label{fig:tplex-it}
+\end{figure}
+
+% Latvian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{SCONJ PRON VERB VERB ADJ NOUN}{11\%}\hspace{0.4em}\tplkey{tplB}{SCONJ VERB VERB ADJ NOUN ADP}{11\%}\hspace{0.4em}\tplkey{tplC}{VERB ADJ NOUN NOUN NOUN PROPN}{4\%}\par\vspace{2pt}
+hei, \tw{tplA}{vai~}\allowbreak\tw{tplA}{jūs~}\allowbreak\tw{tplA}{varētu~}\allowbreak\tw{tplA}{apkopot~}\allowbreak\tw{tplA}{galvenos~}\allowbreak\tw{tplA}{argumentus} par un pret nesenajiem \tw{tplC}{ierosinātajiem~}\allowbreak\tw{tplC}{sabiedriskā~}\allowbreak\tw{tplC}{transporta~}\allowbreak\tw{tplC}{sistēmas~}\allowbreak\tw{tplC}{grozījumiem~}\allowbreak\tw{tplC}{Londonā}? […]\par\vspace{3pt}Sveiki, \tw{tplB}{vai~}\allowbreak\tw{tplB}{variet~}\allowbreak\tw{tplB}{apkopot~}\allowbreak\tw{tplB}{jaunākās~}\allowbreak\tw{tplB}{ziņas~}\allowbreak\tw{tplB}{par} protestiem Francijā? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{VERB PRON VERB ADJ NOUN NOUN}{2\%}\hspace{0.4em}\tplkey{tplB}{VERB PRON VERB DET ADJ NOUN}{2\%}\hspace{0.4em}\tplkey{tplC}{VERB PRON ADJ NOUN NOUN NOUN}{2\%}\par\vspace{2pt}
+vai \tw{tplA}{vari~}\allowbreak\tw{tplA}{man~}\allowbreak\tw{tplA}{atrast~}\allowbreak\tw{tplA}{labākos~}\allowbreak\tw{tplA}{tirgus~}\allowbreak\tw{tplA}{dārzeņus} jūnijā?\par\vspace{3pt}\tw{tplC}{Atrodiet~}\allowbreak\tw{tplC}{man~}\allowbreak\tw{tplC}{lētu~}\allowbreak\tw{tplC}{autonoma~}\allowbreak\tw{tplC}{gumijas~}\allowbreak\tw{tplC}{piekariņu} Ceļu zīmju regulētājam.\par\vspace{3pt}vai \tw{tplB}{varētu~}\allowbreak\tw{tplB}{man~}\allowbreak\tw{tplB}{ieteikt~}\allowbreak\tw{tplB}{kādu~}\allowbreak\tw{tplB}{labu~}\allowbreak\tw{tplB}{grāmatu} par Baltijas jūras vēsturi, lūdzu?
+\par
+\caption{Latvian.}
+\label{fig:tplex-lv}
+\end{figure}
+
+% Lithuanian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{SCONJ VERB VERB ADJ NOUN ADP}{10\%}\hspace{0.4em}\tplkey{tplB}{SCONJ VERB VERB ADJ NOUN NOUN}{5\%}\hspace{0.4em}\tplkey{tplC}{SCONJ VERB VERB ADJ DET NOUN}{5\%}\par\vspace{2pt}
+labas, \tw{tplB}{ar~}\allowbreak\tw{tplB}{galėtum~}\allowbreak\tw{tplB}{apibendrinti~}\allowbreak\tw{tplB}{naująją~}\allowbreak\tw{tplB}{OpenAI~}\allowbreak\tw{tplB}{teksto} į kalbą funkciją?\par\vspace{3pt}Sveiki, \tw{tplA}{ar~}\allowbreak\tw{tplA}{galėtumėte~}\allowbreak\tw{tplA}{apibendrinti~}\allowbreak\tw{tplA}{naujausias~}\allowbreak\tw{tplA}{naujienas~}\allowbreak\tw{tplA}{apie} TKS, tik svarbiausius dalykus?\par\vspace{3pt}Sveiki, \tw{tplC}{ar~}\allowbreak\tw{tplC}{galėtumėte~}\allowbreak\tw{tplC}{apibendrinti~}\allowbreak\tw{tplC}{pagrindinius~}\allowbreak\tw{tplC}{šio~}\allowbreak\tw{tplC}{straipsnio} teiginius? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{PART VERB PRON VERB ADJ NOUN}{2\%}\hspace{0.4em}\tplkey{tplB}{PART VERB VERB PRON ADJ NOUN}{1\%}\hspace{0.4em}\tplkey{tplC}{VERB ADJ NOUN ADP NOUN NOUN}{1\%}\par\vspace{2pt}
+rašyk man \tw{tplC}{skambi~}\allowbreak\tw{tplC}{trumpa~}\allowbreak\tw{tplC}{dainelę~}\allowbreak\tw{tplC}{apie~}\allowbreak\tw{tplC}{vilkų~}\allowbreak\tw{tplC}{lygą}.\par\vspace{3pt}\tw{tplA}{ar~}\allowbreak\tw{tplA}{patikimėte~}\allowbreak\tw{tplA}{man~}\allowbreak\tw{tplA}{pasiūlyti~}\allowbreak\tw{tplA}{šiemetines~}\allowbreak\tw{tplA}{Palangos} koncertų kalendorių? […]\par\vspace{3pt}\tw{tplB}{ar~}\allowbreak\tw{tplB}{gali~}\allowbreak\tw{tplB}{sugeneruoti~}\allowbreak\tw{tplB}{man~}\allowbreak\tw{tplB}{trumpą~}\allowbreak\tw{tplB}{istorija}, kuri vyktų Vilniuje žiemą, apie šunį vardu Snipas, kuris ieško savo mylimo raudono kamuolio? […]
+\par
+\caption{Lithuanian.}
+\label{fig:tplex-lt}
+\end{figure}
+
+% Maltese
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{VERB VERB DET NOUN ADJ ADP}{49\%}\hspace{0.4em}\tplkey{tplB}{NOUN ADJ ADP NOUN ADP NOUN}{11\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADJ ADP PRON DET NOUN}{10\%}\par\vspace{2pt}
+ejja, \tw{tplA}{tista'~}\allowbreak\tw{tplA}{ssibli~}\allowbreak\tw{tplA}{xi~}\allowbreak\tw{tplA}{artikoli~}\allowbreak\tw{tplA}{tajbin~}\allowbreak\tw{tplA}{dwar} l-impatt soċjali tal-lingwi mudelli kbar?\par\vspace{3pt}ejja, tista' malajr ssibli xi \tw{tplB}{riċetti~}\allowbreak\tw{tplB}{tajbin~}\allowbreak\tw{tplB}{ta'~}\allowbreak\tw{tplB}{pizza~}\allowbreak\tw{tplB}{mingħajr~}\allowbreak\tw{tplB}{glutina}? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{DET NOUN ADP NOUN ADP NOUN}{8\%}\hspace{0.4em}\tplkey{tplB}{VERB NOUN ADP NOUN ADP NOUN}{4\%}\hspace{0.4em}\tplkey{tplC}{DET NOUN ADP NOUN SCONJ VERB}{3\%}\par\vspace{2pt}
+jien \tw{tplB}{għandi~}\allowbreak\tw{tplB}{tip~}\allowbreak\tw{tplB}{ta'~}\allowbreak\tw{tplB}{schema~}\allowbreak\tw{tplB}{ta'~}\allowbreak\tw{tplB}{fatturi} li nixtieq nirranġa', jista' twaħħal \tw{tplA}{ftit~}\allowbreak\tw{tplA}{kliem~}\allowbreak\tw{tplA}{dwar~}\allowbreak\tw{tplA}{“kundizzjonijiet~}\allowbreak\tw{tplA}{ta'~}\allowbreak\tw{tplA}{użu}” u “politika dwar il-privatezza” b'sens komun?\par\vspace{3pt}ibgħatli \tw{tplC}{ftit~}\allowbreak\tw{tplC}{ideat~}\allowbreak\tw{tplC}{għal~}\allowbreak\tw{tplC}{għajra~}\allowbreak\tw{tplC}{li~}\allowbreak\tw{tplC}{jgħixu} fil-kampanja.
+\par
+\caption{Maltese. No sampled translated instruction contains NOUN ADJ ADP PRON DET NOUN as six whole words.}
+\label{fig:tplex-mt}
+\end{figure}
+
+% Norwegian Bokmål
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ AUX PRON VERB NOUN ADP}{40\%}\hspace{0.4em}\tplkey{tplB}{NOUN ADP DET ADJ NOUN ADP}{12\%}\hspace{0.4em}\tplkey{tplC}{INTJ AUX PRON VERB DET ADJ}{10\%}\par\vspace{2pt}
+\tw{tplC}{hei,~}\allowbreak\tw{tplC}{kan~}\allowbreak\tw{tplC}{du~}\allowbreak\tw{tplC}{oppsummere~}\allowbreak\tw{tplC}{de~}\allowbreak\tw{tplC}{siste} \tw{tplB}{nyhetene~}\allowbreak\tw{tplB}{om~}\allowbreak\tw{tplB}{den~}\allowbreak\tw{tplB}{undersjøiske~}\allowbreak\tw{tplB}{farkosten~}\allowbreak\tw{tplB}{fra} OceanGate, bare hovedpunktene vær så snill?\par\vspace{3pt}\tw{tplA}{hei,~}\allowbreak\tw{tplA}{kan~}\allowbreak\tw{tplA}{du~}\allowbreak\tw{tplA}{oppsummere~}\allowbreak\tw{tplA}{hovedpunktene~}\allowbreak\tw{tplA}{i} DeepMinds nye Gemini?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{VERB DET ADJ NOUN ADP NOUN}{14\%}\hspace{0.4em}\tplkey{tplB}{INTJ AUX PRON VERB DET ADJ}{7\%}\hspace{0.4em}\tplkey{tplC}{VERB DET ADJ NOUN ADP PRON}{6\%}\par\vspace{2pt}
+hei, kan du \tw{tplA}{oppsummere~}\allowbreak\tw{tplA}{den~}\allowbreak\tw{tplA}{nye~}\allowbreak\tw{tplA}{saka~}\allowbreak\tw{tplA}{om~}\allowbreak\tw{tplA}{oljefunnet} i Barentshavet? Hva \tw{tplC}{sier~}\allowbreak\tw{tplC}{de~}\allowbreak\tw{tplC}{forskjellige~}\allowbreak\tw{tplC}{partiene~}\allowbreak\tw{tplC}{om~}\allowbreak\tw{tplC}{det}?\par\vspace{3pt}\tw{tplB}{hei,~}\allowbreak\tw{tplB}{kan~}\allowbreak\tw{tplB}{du~}\allowbreak\tw{tplB}{oppsummere~}\allowbreak\tw{tplB}{de~}\allowbreak\tw{tplB}{viktigste} sakene fra Dagsnytt i kveld?
+\par
+\caption{Norwegian Bokmål.}
+\label{fig:tplex-nb}
+\end{figure}
+
+% Polish
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ PART VERB VERB ADJ NOUN}{27\%}\hspace{0.4em}\tplkey{tplB}{VERB AUX AUX VERB ADJ NOUN}{10\%}\hspace{0.4em}\tplkey{tplC}{VERB ADJ NOUN NOUN ADP NOUN}{9\%}\par\vspace{2pt}
+\tw{tplA}{hej,~}\allowbreak\tw{tplA}{czy~}\allowbreak\tw{tplA}{możesz~}\allowbreak\tw{tplA}{streścić~}\allowbreak\tw{tplA}{główne~}\allowbreak\tw{tplA}{punkty} nowego Gemini od DeepMind?\par\vspace{3pt}szybko \tw{tplC}{streść~}\allowbreak\tw{tplC}{główne~}\allowbreak\tw{tplC}{punkty~}\allowbreak\tw{tplC}{artykułu~}\allowbreak\tw{tplC}{z~}\allowbreak\tw{tplC}{neurobiologii}, który ci właśnie wysłałem? […]\par\vspace{3pt}Hej, czy \tw{tplB}{mógł·by·ś~}\allowbreak\tw{tplB}{streścić~}\allowbreak\tw{tplB}{główne~}\allowbreak\tw{tplB}{argumenty} książki Noama Chomsky'ego “Manufacturing Consent”? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{INTJ VERB AUX AUX PRON VERB}{13\%}\hspace{0.4em}\tplkey{tplB}{INTJ VERB PRON VERB ADJ NOUN}{3\%}\hspace{0.4em}\tplkey{tplC}{INTJ VERB PRON VERB DET NOUN}{3\%}\par\vspace{2pt}
+\tw{tplB}{hej,~}\allowbreak\tw{tplB}{możesz~}\allowbreak\tw{tplB}{mi~}\allowbreak\tw{tplB}{napisać~}\allowbreak\tw{tplB}{krótkie~}\allowbreak\tw{tplB}{streszczenie} fabuły “Przepisu na życie”?\par\vspace{3pt}\tw{tplC}{hej,~}\allowbreak\tw{tplC}{mozesz~}\allowbreak\tw{tplC}{mi~}\allowbreak\tw{tplC}{przesłac~}\allowbreak\tw{tplC}{wszystkie~}\allowbreak\tw{tplC}{wiadomości} od Ewy z ostatniego tygodnia?\par\vspace{3pt}\tw{tplA}{hej,~}\allowbreak\tw{tplA}{mogł·by·ś~}\allowbreak\tw{tplA}{mi~}\allowbreak\tw{tplA}{przypomnieć}, gdzie zostawiłem kluczyki od samochodu? […]
+\par
+\caption{Polish. Words that the tagger splits into several words are shown as a\textperiodcentered{}b.}
+\label{fig:tplex-pl}
+\end{figure}
+
+% Portuguese
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{DET NOUN ADJ ADP DET NOUN}{24\%}\hspace{0.4em}\tplkey{tplB}{INTJ PRON VERB VERB DET NOUN}{23\%}\hspace{0.4em}\tplkey{tplC}{DET ADJ NOUN ADP DET NOUN}{22\%}\par\vspace{2pt}
+\tw{tplB}{Olá,~}\allowbreak\tw{tplB}{você~}\allowbreak\tw{tplB}{pode~}\allowbreak\tw{tplB}{escrever~}\allowbreak\tw{tplB}{um~}\allowbreak\tw{tplB}{parágrafo} curto descrevendo algo realmente aconchegante, tipo, \tw{tplA}{uma~}\allowbreak\tw{tplA}{tarde~}\allowbreak\tw{tplA}{chuvosa~}\allowbreak\tw{tplA}{com~}\allowbreak\tw{tplA}{um~}\allowbreak\tw{tplA}{gato} e um livro?\par\vspace{3pt}ei, você poderia resumir \tw{tplC}{as~}\allowbreak\tw{tplC}{últimas~}\allowbreak\tw{tplC}{notícias~}\allowbreak\tw{tplC}{sobre~}\allowbreak\tw{tplC}{o~}\allowbreak\tw{tplC}{programa} Artemis? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{ADP DET NOUN ADP DET NOUN}{16\%}\hspace{0.4em}\tplkey{tplB}{VERB DET NOUN ADP DET NOUN}{14\%}\hspace{0.4em}\tplkey{tplC}{PRON VERB SCONJ VERB DET NOUN}{11\%}\par\vspace{2pt}
+você pode \tw{tplC}{me~}\allowbreak\tw{tplC}{ajudar~}\allowbreak\tw{tplC}{a~}\allowbreak\tw{tplC}{traduzir~}\allowbreak\tw{tplC}{um~}\allowbreak\tw{tplC}{email} pro inglês, por favor? é um pouco formal, \tw{tplA}{sobre~}\allowbreak\tw{tplA}{um~}\allowbreak\tw{tplA}{convite~}\allowbreak\tw{tplA}{pra~}\allowbreak\tw{tplA}{uma~}\allowbreak\tw{tplA}{palestra}.\par\vspace{3pt}me pode explicar como \tw{tplB}{funciona~}\allowbreak\tw{tplB}{a~}\allowbreak\tw{tplB}{radiação,~}\allowbreak\tw{tplB}{de~}\allowbreak\tw{tplB}{um~}\allowbreak\tw{tplB}{jeito} simples tipo para crianças?
+\par
+\caption{Portuguese.}
+\label{fig:tplex-pt}
+\end{figure}
+
+% Romanian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ VERB PART VERB NOUN ADJ}{19\%}\hspace{0.4em}\tplkey{tplB}{VERB NOUN ADJ DET NOUN ADP}{14\%}\hspace{0.4em}\tplkey{tplC}{VERB PART PRON VERB DET NOUN}{10\%}\par\vspace{2pt}
+\tw{tplA}{hei,~}\allowbreak\tw{tplA}{poți~}\allowbreak\tw{tplA}{să~}\allowbreak\tw{tplA}{rezumi~}\allowbreak\tw{tplA}{punctele~}\allowbreak\tw{tplA}{principale} ale mini-bugetului de vineri, repede?\par\vspace{3pt}poți să-mi \tw{tplB}{rezumi~}\allowbreak\tw{tplB}{punctele~}\allowbreak\tw{tplB}{principale~}\allowbreak\tw{tplB}{ale~}\allowbreak\tw{tplB}{articolului~}\allowbreak\tw{tplB}{pe} care l-am copiat acum? […]\par\vspace{3pt}memento rapid -- \tw{tplC}{trebuie~}\allowbreak\tw{tplC}{să~}\allowbreak\tw{tplC}{îi~}\allowbreak\tw{tplC}{trimit~}\allowbreak\tw{tplC}{un~}\allowbreak\tw{tplC}{email} Sarai despre trimiterea rapoartelor trimestriale, iar termenul limită este mâine, și ai putea să schițezi ceva destul de profesional, dar prietenos? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{VERB DET PRON VERB DET NOUN}{9\%}\hspace{0.4em}\tplkey{tplB}{VERB PART PRON VERB DET NOUN}{9\%}\hspace{0.4em}\tplkey{tplC}{VERB DET NOUN ADJ ADP NOUN}{6\%}\par\vspace{2pt}
+\tw{tplA}{vrei~}\allowbreak\tw{tplA}{sa~}\allowbreak\tw{tplA}{imi~}\allowbreak\tw{tplA}{spui~}\allowbreak\tw{tplA}{cate~}\allowbreak\tw{tplA}{calorii} \tw{tplC}{are~}\allowbreak\tw{tplC}{o~}\allowbreak\tw{tplC}{portie~}\allowbreak\tw{tplC}{normala~}\allowbreak\tw{tplC}{de~}\allowbreak\tw{tplC}{sarmale}? […]\par\vspace{3pt}\tw{tplB}{rogi~}\allowbreak\tw{tplB}{să~}\allowbreak\tw{tplB}{îmi~}\allowbreak\tw{tplB}{faci~}\allowbreak\tw{tplB}{un~}\allowbreak\tw{tplB}{sumar} pe Scurta Istorie a Timpului de Stephen Hawking?
+\par
+\caption{Romanian.}
+\label{fig:tplex-ro}
+\end{figure}
+
+% Russian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{VERB VERB PART PRON ADV VERB}{33\%}\hspace{0.4em}\tplkey{tplB}{PRON ADV VERB ADJ NOUN NOUN}{16\%}\hspace{0.4em}\tplkey{tplC}{PART VERB AUX PRON ADV VERB}{12\%}\par\vspace{2pt}
+Привет, не мог бы \tw{tplB}{ты~}\allowbreak\tw{tplB}{кратко~}\allowbreak\tw{tplB}{изложить~}\allowbreak\tw{tplB}{основные~}\allowbreak\tw{tplB}{моменты~}\allowbreak\tw{tplB}{статьи}, которую я тебе только что отправил? И \tw{tplC}{не~}\allowbreak\tw{tplC}{мог~}\allowbreak\tw{tplC}{бы~}\allowbreak\tw{tplC}{ты,~}\allowbreak\tw{tplC}{пожалуйста,~}\allowbreak\tw{tplC}{написать} это так, чтобы это мог понять старшеклассник?\par\vspace{3pt}\tw{tplA}{Привет,~}\allowbreak\tw{tplA}{можешь~}\allowbreak\tw{tplA}{ли~}\allowbreak\tw{tplA}{ты~}\allowbreak\tw{tplA}{кратко~}\allowbreak\tw{tplA}{изложить} основные положения теории мульвселенной простыми словами?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{ADJ NOUN ADP NOUN ADP NOUN}{2\%}\hspace{0.4em}\tplkey{tplB}{NOUN ADP NOUN ADP ADJ NOUN}{2\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADP NOUN NOUN ADP NOUN}{1\%}\par\vspace{2pt}
+ух ты, собери, пожалуйста, мне список \tw{tplC}{зданий~}\allowbreak\tw{tplC}{в~}\allowbreak\tw{tplC}{стиле~}\allowbreak\tw{tplC}{конструктивизма~}\allowbreak\tw{tplC}{в~}\allowbreak\tw{tplC}{москве}, и еще \tw{tplB}{цены~}\allowbreak\tw{tplB}{на~}\allowbreak\tw{tplB}{билеты~}\allowbreak\tw{tplB}{в~}\allowbreak\tw{tplB}{марьинский~}\allowbreak\tw{tplB}{театр} на ближайшую неделю.\par\vspace{3pt}\tw{tplA}{моржевые~}\allowbreak\tw{tplA}{нарукавники~}\allowbreak\tw{tplA}{для~}\allowbreak\tw{tplA}{плавания~}\allowbreak\tw{tplA}{для~}\allowbreak\tw{tplA}{ребенка} 6 лет, какие посоветуете?
+\par
+\caption{Russian.}
+\label{fig:tplex-ru}
+\end{figure}
+
+% Slovak
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ VERB VERB ADJ NOUN NOUN}{10\%}\hspace{0.4em}\tplkey{tplB}{INTJ VERB AUX PRON VERB ADJ}{10\%}\hspace{0.4em}\tplkey{tplC}{INTJ VERB VERB ADJ NOUN ADP}{7\%}\par\vspace{2pt}
+\tw{tplA}{Ahoj,~}\allowbreak\tw{tplA}{môžeš~}\allowbreak\tw{tplA}{zhrnúť~}\allowbreak\tw{tplA}{hlavné~}\allowbreak\tw{tplA}{body~}\allowbreak\tw{tplA}{teórie} multivesmíru jednoduchými slovami?\par\vspace{3pt}\tw{tplC}{Ahoj,~}\allowbreak\tw{tplC}{môžeš~}\allowbreak\tw{tplC}{zhrnúť~}\allowbreak\tw{tplC}{najnovšie~}\allowbreak\tw{tplC}{správy~}\allowbreak\tw{tplC}{o} ISS, len to podstatné?\par\vspace{3pt}\tw{tplB}{Ahoj,~}\allowbreak\tw{tplB}{mohol~}\allowbreak\tw{tplB}{by~}\allowbreak\tw{tplB}{si~}\allowbreak\tw{tplB}{napísať~}\allowbreak\tw{tplB}{krátky} ďakovný email mojej tete Carol? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{INTJ VERB AUX PRON PRON NOUN}{3\%}\hspace{0.4em}\tplkey{tplB}{NOUN ADP ADJ NOUN ADP NOUN}{2\%}\hspace{0.4em}\tplkey{tplC}{VERB PRON VERB DET NOUN ADP}{2\%}\par\vspace{2pt}
+\tw{tplA}{ahoj,~}\allowbreak\tw{tplA}{mohla~}\allowbreak\tw{tplA}{by~}\allowbreak\tw{tplA}{si~}\allowbreak\tw{tplA}{mi~}\allowbreak\tw{tplA}{prosim} najst \tw{tplB}{recept~}\allowbreak\tw{tplB}{na~}\allowbreak\tw{tplB}{maslovnikove~}\allowbreak\tw{tplB}{rezy~}\allowbreak\tw{tplB}{s~}\allowbreak\tw{tplB}{citronom}? […]\par\vspace{3pt}\tw{tplC}{ahmôžeš~}\allowbreak\tw{tplC}{mi~}\allowbreak\tw{tplC}{nájsť~}\allowbreak\tw{tplC}{nejaký~}\allowbreak\tw{tplC}{recept~}\allowbreak\tw{tplC}{na} úžasné domáce lievance?
+\par
+\caption{Slovak.}
+\label{fig:tplex-sk}
+\end{figure}
+
+% Slovenian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ ADV VERB ADJ NOUN NOUN}{11\%}\hspace{0.4em}\tplkey{tplB}{ADV VERB ADJ NOUN ADJ NOUN}{9\%}\hspace{0.4em}\tplkey{tplC}{INTJ ADV VERB ADJ NOUN ADP}{6\%}\par\vspace{2pt}
+\tw{tplC}{Hej,~}\allowbreak\tw{tplC}{lahko~}\allowbreak\tw{tplC}{povzameš~}\allowbreak\tw{tplC}{najnovejše~}\allowbreak\tw{tplC}{novice~}\allowbreak\tw{tplC}{o} ISS, samo najpomembnejše?\par\vspace{3pt}Hej, \tw{tplB}{lahko~}\allowbreak\tw{tplB}{povzameš~}\allowbreak\tw{tplB}{glavne~}\allowbreak\tw{tplB}{točke~}\allowbreak\tw{tplB}{nedavnega~}\allowbreak\tw{tplB}{članka} o optimizaciji transformatorjev?\par\vspace{3pt}\tw{tplA}{Hej,~}\allowbreak\tw{tplA}{lahko~}\allowbreak\tw{tplA}{povzameš~}\allowbreak\tw{tplA}{glavne~}\allowbreak\tw{tplA}{točke~}\allowbreak\tw{tplA}{finala} svetovnega testnega prvenstva med Indijo in Avstralijo? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{NOUN ADP NOUN ADP ADJ NOUN}{2\%}\hspace{0.4em}\tplkey{tplB}{ADJ NOUN ADP NOUN ADP NOUN}{2\%}\hspace{0.4em}\tplkey{tplC}{ADV VERB DET NOUN ADP NOUN}{2\%}\par\vspace{2pt}
+kaj je \tw{tplB}{minimalna~}\allowbreak\tw{tplB}{starost~}\allowbreak\tw{tplB}{za~}\allowbreak\tw{tplB}{vstop~}\allowbreak\tw{tplB}{v~}\allowbreak\tw{tplB}{casino} v sloveniji? pa naj mi še napišeš, če \tw{tplC}{trenutno~}\allowbreak\tw{tplC}{veljajo~}\allowbreak\tw{tplC}{kakšne~}\allowbreak\tw{tplC}{omejitve~}\allowbreak\tw{tplC}{glede~}\allowbreak\tw{tplC}{obiske} zaradi korone. […]\par\vspace{3pt}samo povej, kolk \tw{tplA}{lookam~}\allowbreak\tw{tplA}{na~}\allowbreak\tw{tplA}{sefu~}\allowbreak\tw{tplA}{v~}\allowbreak\tw{tplA}{novi~}\allowbreak\tw{tplA}{vili}?
+\par
+\caption{Slovenian.}
+\label{fig:tplex-sl}
+\end{figure}
+
+% Spanish
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{DET NOUN ADJ ADP DET NOUN}{37\%}\hspace{0.4em}\tplkey{tplB}{INTJ AUX VERB DET NOUN ADJ}{24\%}\hspace{0.4em}\tplkey{tplC}{ADP DET NOUN ADP DET NOUN}{14\%}\par\vspace{2pt}
+\tw{tplB}{hola,~}\allowbreak\tw{tplB}{¿podrías~}\allowbreak\tw{tplB}{resumir~}\allowbreak\tw{tplB}{los~}\allowbreak\tw{tplB}{puntos~}\allowbreak\tw{tplB}{principales} del artículo \tw{tplC}{en~}\allowbreak\tw{tplC}{el~}\allowbreak\tw{tplC}{nytimes~}\allowbreak\tw{tplC}{sobre~}\allowbreak\tw{tplC}{el~}\allowbreak\tw{tplC}{submarino}, el de hoy?\par\vspace{3pt}hola, ¿puedes resumir \tw{tplA}{los~}\allowbreak\tw{tplA}{puntos~}\allowbreak\tw{tplA}{principales~}\allowbreak\tw{tplA}{de~}\allowbreak\tw{tplA}{la~}\allowbreak\tw{tplA}{batalla} de Tours, como, súper rápido?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{ADP DET NOUN ADP DET NOUN}{15\%}\hspace{0.4em}\tplkey{tplB}{VERB DET NOUN ADP DET NOUN}{14\%}\hspace{0.4em}\tplkey{tplC}{DET NOUN ADJ ADP DET NOUN}{10\%}\par\vspace{2pt}
+escribe \tw{tplC}{un~}\allowbreak\tw{tplC}{resumen~}\allowbreak\tw{tplC}{corto~}\allowbreak\tw{tplC}{de~}\allowbreak\tw{tplC}{la~}\allowbreak\tw{tplC}{guerra} civil española pero enfócate \tw{tplA}{en~}\allowbreak\tw{tplA}{el~}\allowbreak\tw{tplA}{papel~}\allowbreak\tw{tplA}{de~}\allowbreak\tw{tplA}{las~}\allowbreak\tw{tplA}{mujeres}.\par\vspace{3pt}oye, puedes \tw{tplB}{escribir~}\allowbreak\tw{tplB}{un~}\allowbreak\tw{tplB}{haiku~}\allowbreak\tw{tplB}{sobre~}\allowbreak\tw{tplB}{la~}\allowbreak\tw{tplB}{lluvia} y después traducir al inglés? […]
+\par
+\caption{Spanish.}
+\label{fig:tplex-es}
+\end{figure}
+
+% Swedish
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{INTJ AUX PRON VERB DET ADJ}{46\%}\hspace{0.4em}\tplkey{tplB}{VERB DET ADJ NOUN ADP NOUN}{21\%}\hspace{0.4em}\tplkey{tplC}{VERB DET ADJ NOUN ADP DET}{21\%}\par\vspace{2pt}
+\tw{tplA}{hej,~}\allowbreak\tw{tplA}{kan~}\allowbreak\tw{tplA}{du~}\allowbreak\tw{tplA}{sammanfatta~}\allowbreak\tw{tplA}{de~}\allowbreak\tw{tplA}{viktigaste} punkterna i den senaste rapporten om fågelpopulationer i Storbritannien, den från RSPB? försöker \tw{tplC}{få~}\allowbreak\tw{tplC}{en~}\allowbreak\tw{tplC}{snabb~}\allowbreak\tw{tplC}{överblick~}\allowbreak\tw{tplC}{inför~}\allowbreak\tw{tplC}{en} presentation imorgon.\par\vspace{3pt}och skulle du snabbt kunna \tw{tplB}{sammanfatta~}\allowbreak\tw{tplB}{den~}\allowbreak\tw{tplB}{franska~}\allowbreak\tw{tplB}{revolutionen~}\allowbreak\tw{tplB}{i~}\allowbreak\tw{tplB}{typ}, fem meningar?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{AUX PRON VERB PRON PART VERB}{5\%}\hspace{0.4em}\tplkey{tplB}{PRON VERB DET ADJ NOUN ADP}{5\%}\hspace{0.4em}\tplkey{tplC}{PRON AUX NOUN ADP NOUN CCONJ}{3\%}\par\vspace{2pt}
+\tw{tplA}{Kan~}\allowbreak\tw{tplA}{du~}\allowbreak\tw{tplA}{hjälpa~}\allowbreak\tw{tplA}{mig~}\allowbreak\tw{tplA}{att~}\allowbreak\tw{tplA}{brainstorma} titlar för en novell om en kvinna \tw{tplB}{som~}\allowbreak\tw{tplB}{hittar~}\allowbreak\tw{tplB}{en~}\allowbreak\tw{tplB}{gammal~}\allowbreak\tw{tplB}{dagbok~}\allowbreak\tw{tplB}{på} vinden? Gärna lite mystik, typ “Vindens Visdom” eller sånt?\par\vspace{3pt}\tw{tplC}{vad~}\allowbreak\tw{tplC}{är~}\allowbreak\tw{tplC}{skillnaden~}\allowbreak\tw{tplC}{mellan~}\allowbreak\tw{tplC}{mandelmjölk~}\allowbreak\tw{tplC}{och} havremjölk rent näringsmässigt?
+\par
+\caption{Swedish.}
+\label{fig:tplex-sv}
+\end{figure}
+
+% Turkish
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{NOUN ADJ NOUN VERB AUX ADV}{8\%}\hspace{0.4em}\tplkey{tplB}{NOUN ADJ NOUN VERB AUX NOUN}{5\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADJ NOUN VERB AUX CCONJ}{5\%}\par\vspace{2pt}
+Merhaba, buradaki \tw{tplB}{makalenin~}\allowbreak\tw{tplB}{ana~}\allowbreak\tw{tplB}{noktalarını~}\allowbreak\tw{tplB}{özetleyebilir~}\allowbreak\tw{tplB}{misin:~}\allowbreak\tw{tplB}{[makale} bağlantısını buraya yapıştır]\par\vspace{3pt}hey, Ukrayna'nın son karşı \tw{tplC}{saldırısının~}\allowbreak\tw{tplC}{ana~}\allowbreak\tw{tplC}{noktalarını~}\allowbreak\tw{tplC}{özetleyebilir~}\allowbreak\tw{tplC}{misin,~}\allowbreak\tw{tplC}{yani}, kısa versiyonu?\par\vspace{3pt}hey, sana gönderdiğim \tw{tplA}{makalenin~}\allowbreak\tw{tplA}{ana~}\allowbreak\tw{tplA}{noktalarını~}\allowbreak\tw{tplA}{özetleyebilir~}\allowbreak\tw{tplA}{misin,~}\allowbreak\tw{tplA}{ayrıca} sanki bu konu hakkında hiçbir bilgisi olmayan bir arkadaşıma anlatıyormuş gibi anlatabilir misin?
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{NOUN VERB AUX ADV CCONJ NOUN}{2\%}\hspace{0.4em}\tplkey{tplB}{ADJ DET NOUN NOUN VERB AUX}{2\%}\hspace{0.4em}\tplkey{tplC}{NOUN VERB AUX ADV CCONJ ADJ}{2\%}\par\vspace{2pt}
+bir çay \tw{tplC}{tarifleri~}\allowbreak\tw{tplC}{bulabilir~}\allowbreak\tw{tplC}{misin,~}\allowbreak\tw{tplC}{özellikle~}\allowbreak\tw{tplC}{de~}\allowbreak\tw{tplC}{meyveli} olanları?\par\vspace{3pt}bana optimum avantaj kart'la \tw{tplB}{anlaşmalı~}\allowbreak\tw{tplB}{tüm~}\allowbreak\tw{tplB}{giyim~}\allowbreak\tw{tplB}{mağazalarını~}\allowbreak\tw{tplB}{listeleyebilir~}\allowbreak\tw{tplB}{misin}?\par\vspace{3pt}nasıl yazı yazmam gerektiğini geliştirmek için bana yazar blokunu yenmek için bazı \tw{tplA}{ipuçları~}\allowbreak\tw{tplA}{verebilir~}\allowbreak\tw{tplA}{misin,~}\allowbreak\tw{tplA}{özellikle~}\allowbreak\tw{tplA}{de~}\allowbreak\tw{tplA}{roman} yazmaya çalışıyorum?
+\par
+\caption{Turkish.}
+\label{fig:tplex-tr}
+\end{figure}
+
+% Ukrainian
+\begin{figure}[t]
+\small\raggedright
+\textbf{Translated}\hspace{0.6em}\tplkey{tplA}{NOUN PART VERB PRON VERB ADJ}{20\%}\hspace{0.4em}\tplkey{tplB}{NOUN SCONJ VERB PRON VERB ADJ}{13\%}\hspace{0.4em}\tplkey{tplC}{PRON VERB ADJ NOUN NOUN ADP}{12\%}\par\vspace{2pt}
+\tw{tplB}{привіт,~}\allowbreak\tw{tplB}{чи~}\allowbreak\tw{tplB}{можете~}\allowbreak\tw{tplB}{ви~}\allowbreak\tw{tplB}{підсумувати~}\allowbreak\tw{tplB}{ключові} положення Женевської конвенції, лише найважливіше?\par\vspace{3pt}\tw{tplA}{привіт,~}\allowbreak\tw{tplA}{чи~}\allowbreak\tw{tplA}{можете~}\allowbreak\tw{tplA}{ви~}\allowbreak\tw{tplA}{підсумувати~}\allowbreak\tw{tplA}{основні} положення теорії мультивсесвіту простими словами?\par\vspace{3pt}привіт, чи міг би \tw{tplC}{ти~}\allowbreak\tw{tplC}{підсумувати~}\allowbreak\tw{tplC}{основні~}\allowbreak\tw{tplC}{моменти~}\allowbreak\tw{tplC}{дебатів~}\allowbreak\tw{tplC}{щодо} коми Оксфорда? […]
+\par\vspace{3pt}{\color{black!25}\hrule}\vspace{3pt}
+\textbf{Native}\hspace{0.6em}\tplkey{tplA}{VERB NOUN ADJ NOUN ADP NOUN}{3\%}\hspace{0.4em}\tplkey{tplB}{VERB VERB NOUN ADV ADV VERB}{2\%}\hspace{0.4em}\tplkey{tplC}{NOUN ADP NOUN ADP ADJ NOUN}{2\%}\par\vspace{2pt}
+\tw{tplB}{скажи,~}\allowbreak\tw{tplB}{будь~}\allowbreak\tw{tplB}{ласка,~}\allowbreak\tw{tplB}{як~}\allowbreak\tw{tplB}{правильно~}\allowbreak\tw{tplB}{написати} “у \tw{tplC}{зв'язку~}\allowbreak\tw{tplC}{з~}\allowbreak\tw{tplC}{обставинами”~}\allowbreak\tw{tplC}{у~}\allowbreak\tw{tplC}{діловому~}\allowbreak\tw{tplC}{листі}? […]\par\vspace{3pt}підкажи, \tw{tplA}{будь~}\allowbreak\tw{tplA}{ласка,~}\allowbreak\tw{tplA}{цікаві~}\allowbreak\tw{tplA}{подкасти~}\allowbreak\tw{tplA}{про~}\allowbreak\tw{tplA}{історію} України?
+\par
+\caption{Ukrainian.}
+\label{fig:tplex-uk}
+\end{figure}
+\clearpage
+\end{document}

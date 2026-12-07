@@ -1,0 +1,21 @@
+% Syntactic templates (Shaib et al., 2024) in Polish instructions. Include with \input{fig_templates_pl}.
+% Needs: \usepackage{array} and xcolor. POS 5-grams over word tags (PUNCT/SYM removed); see fig_templates.tex.
+\definecolor{tplhi}{RGB}{247,176,120}
+\definecolor{tplmid}{RGB}{252,220,150}
+\definecolor{tpllo}{RGB}{226,232,240}
+\providecommand{\tw}[2]{{\setlength{\fboxsep}{0.6pt}\colorbox{#1}{\strut #2}}}
+\providecommand{\tplname}[3]{{\setlength{\fboxsep}{1pt}\colorbox{#1}{\strut\texttt{#2}}~#3\%}}
+\begin{figure}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.8\linewidth}@{}}
+\textsc{En} & \tw{tplhi}{hey\ }\allowbreak \tw{tplhi}{can\ }\allowbreak \tw{tplhi}{you\ }\allowbreak \tw{tplhi}{summarise\ }\allowbreak \tw{tplhi}{the} main arguments for and against the new proposed uk legal changes to striking? just \tw{tpllo}{in\ }\allowbreak \tw{tpllo}{a\ }\allowbreak \tw{tpllo}{few\ }\allowbreak \tw{tpllo}{bullet\ }\allowbreak \tw{tpllo}{points} please :) \newline {\scriptsize \tplname{tplhi}{INTJ AUX PRON VERB DET}{50} \enspace \tplname{tpllo}{ADP DET ADJ NOUN NOUN}{9}} \\
+\textsc{Tr} pl & cześć, \tw{tplhi}{czy\ }\allowbreak \tw{tplhi}{możesz\ }\allowbreak \tw{tplhi}{streścić\ }\allowbreak \tw{tplhi}{główne\ }\allowbreak \tw{tplhi}{argumenty} za i przeciw nowym \tw{tpllo}{proponowanym\ }\allowbreak \tw{tpllo}{zmianom\ }\allowbreak \tw{tpllo}{w\ }\allowbreak \tw{tpllo}{prawie\ }\allowbreak \tw{tpllo}{UK} dotyczącym strajków? Tylko w kilku punktach proszę :) \newline {\scriptsize \tplname{tplhi}{PART VERB VERB ADJ NOUN}{33} \enspace \tplname{tpllo}{ADJ NOUN ADP NOUN PROPN}{2}} \\
+\textsc{Loc} pl & Hej, czy \tw{tplmid}{mógłbyś\ }\allowbreak \tw{tplmid}{streścić\ }\allowbreak \tw{tplmid}{główne} argumenty za i przeciw nowym proponowanym brytyjskim zmianom prawnym dotyczącym strajków? Tylko w kilku punktach, proszę :) \newline {\scriptsize \tplname{tplmid}{VERB AUX AUX VERB ADJ}{20}} \\[4pt]
+\textsc{Nat} pl & hej, \tw{tplmid}{mogłabyś\ }\allowbreak \tw{tplmid}{mi\ }\allowbreak \tw{tplmid}{wytłumaczyć} \tw{tpllo}{jak\ }\allowbreak \tw{tpllo}{działa\ }\allowbreak \tw{tpllo}{sustainpedal\ }\allowbreak \tw{tpllo}{w\ }\allowbreak \tw{tpllo}{pianinie} cyfrowym? zamierzam kupić i nie bardzo to rozumiem :/ \newline \textit{`hi, could you explain to me how the sustain pedal on a digital piano works? I'm planning to buy one and don't really get it :/'} \newline {\scriptsize \tplname{tplmid}{VERB AUX AUX PRON VERB}{16} \enspace \tplname{tpllo}{ADV VERB NOUN ADP NOUN}{2}} \\
+\textsc{Nat} pl & przepraszam, \tw{tplmid}{mogłabyś\ }\allowbreak \tw{tplmid}{mi\ }\allowbreak \tw{tplmid}{zaproponować} przepis na \tw{tpllo}{prostą\ }\allowbreak \tw{tpllo}{zupę\ }\allowbreak \tw{tpllo}{krem\ }\allowbreak \tw{tpllo}{z\ }\allowbreak \tw{tpllo}{pieczarek}, taką żeby nie było dużo składników i żeby dało się zrobić ją w około 30 minut? \newline \textit{`excuse me, could you suggest a recipe for a simple cream of mushroom soup, one without many ingredients that can be made in about 30 minutes?'} \newline {\scriptsize \tplname{tplmid}{VERB AUX AUX PRON VERB}{16} \enspace \tplname{tpllo}{ADJ NOUN NOUN ADP NOUN}{2}} \\
+\end{tabular}
+\caption{Syntactic templates in Polish instructions, as in Figure~\ref{fig:templates}: one English source with its translated and localized versions (top) and native instructions with our glosses (bottom). The number is the share of the set's instructions that contain the template. The most frequent template occurs in 50\% of English, 33\% of translated and 20\% of localized instructions, but in only 16\% of native ones.}
+\label{fig:templates-pl}
+\end{figure}

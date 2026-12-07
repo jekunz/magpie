@@ -1,0 +1,32 @@
+% Filtering pipeline. Include with \input{fig_filtering}.
+% Needs in the preamble: \usepackage{tikz} and \usetikzlibrary{arrows.meta}
+% Counts: mean per language over the 38 languages and English (Table~\ref{tab:filtering}).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  >={Stealth[length=2mm]},
+  box/.style={draw=black!60, rounded corners=2pt, align=center, minimum height=0.9cm, text width=4.4cm, fill=black!4},
+  data/.style={draw=black!60, rounded corners=2pt, align=center, minimum height=0.6cm, text width=2.6cm, fill=#1, font=\small\bfseries},
+  cnt/.style={font=\footnotesize, text=black!60, anchor=west},
+  arr/.style={->, draw=black!70, thick},
+]
+
+\node[data=white] (in)  at (0, 0)    {100k generated};
+\node[box]        (f1)  at (0, -1.45) {\textbf{Basic filter}\\empty or very short pairs,\\5-gram near-duplicates};
+\node[box]        (f2)  at (0, -3.15) {\textbf{Language ID}\\GlotLID on instruction\\and response};
+\node[box]        (f3)  at (0, -4.85) {\textbf{Semantic deduplication}\\bge-m3, strictest threshold\\that keeps 20k};
+\node[data=white]  (out) at (0, -6.3) {20k pairs};
+
+\draw[arr] (in) -- (f1);
+\draw[arr] (f1) -- (f2);
+\draw[arr] (f2) -- (f3);
+\draw[arr] (f3) -- (out);
+
+\node[cnt] at (f1.east) {$-$9.8k};
+\node[cnt] at (f2.east) {$-$3.1k};
+\node[cnt] at (f3.east) {$-$67.0k};
+\end{tikzpicture}
+\caption{Filtering, applied in the same way to every language. Numbers are the mean number of pairs removed per language; per-language counts are in Table~\ref{tab:filtering}.}
+\label{fig:filtering}
+\end{figure}

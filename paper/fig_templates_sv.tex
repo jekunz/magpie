@@ -1,0 +1,21 @@
+% Syntactic templates (Shaib et al., 2024) in Swedish instructions. Include with \input{fig_templates_sv}.
+% Needs: \usepackage{array} and xcolor. POS 5-grams over word tags (PUNCT/SYM removed); see fig_templates.tex.
+\definecolor{tplhi}{RGB}{247,176,120}
+\definecolor{tplmid}{RGB}{252,220,150}
+\definecolor{tpllo}{RGB}{226,232,240}
+\providecommand{\tw}[2]{{\setlength{\fboxsep}{0.6pt}\colorbox{#1}{\strut #2}}}
+\providecommand{\tplname}[3]{{\setlength{\fboxsep}{1pt}\colorbox{#1}{\strut\texttt{#2}}~#3\%}}
+\begin{figure}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.8\linewidth}@{}}
+\textsc{En} & \tw{tplhi}{hey\ }\allowbreak \tw{tplhi}{can\ }\allowbreak \tw{tplhi}{you\ }\allowbreak \tw{tplhi}{summarise\ }\allowbreak \tw{tplhi}{the} main arguments for and against the new proposed uk legal changes to striking? just \tw{tpllo}{in\ }\allowbreak \tw{tpllo}{a\ }\allowbreak \tw{tpllo}{few\ }\allowbreak \tw{tpllo}{bullet\ }\allowbreak \tw{tpllo}{points} please :) \newline {\scriptsize \tplname{tplhi}{INTJ AUX PRON VERB DET}{50} \enspace \tplname{tpllo}{ADP DET ADJ NOUN NOUN}{9}} \\
+\textsc{Tr} sv & hej, kan du \tw{tplhi}{sammanfatta\ }\allowbreak \tw{tplhi}{de\ }\allowbreak \tw{tplhi}{huvudsakliga\ }\allowbreak \tw{tplhi}{argumenten\ }\allowbreak \tw{tplhi}{för} och emot de nya föreslagna brittiska lagändringarna gällande strejker? Bara i några punkter, tack :) \newline {\scriptsize \tplname{tplhi}{VERB DET ADJ NOUN ADP}{51}} \\
+\textsc{Loc} sv & Hej, kan du \tw{tplhi}{sammanfatta\ }\allowbreak \tw{tplhi}{de\ }\allowbreak \tw{tplhi}{viktigaste\ }\allowbreak \tw{tplhi}{argumenten\ }\allowbreak \tw{tplhi}{för} och \tw{tpllo}{emot\ }\allowbreak \tw{tpllo}{de\ }\allowbreak \tw{tpllo}{nya\ }\allowbreak \tw{tpllo}{föreslagna\ }\allowbreak \tw{tpllo}{lagändringarna} i Storbritannien gällande strejkrätten? Bara i några punkter, tack :) \newline {\scriptsize \tplname{tplhi}{VERB DET ADJ NOUN ADP}{54} \enspace \tplname{tpllo}{ADP DET ADJ ADJ NOUN}{2}} \\[4pt]
+\textsc{Nat} sv & bara \tw{tplmid}{skriv\ }\allowbreak \tw{tplmid}{en\ }\allowbreak \tw{tplmid}{kort\ }\allowbreak \tw{tplmid}{sammanfattning\ }\allowbreak \tw{tplmid}{av} vad musk har \tw{tpllo}{sagt\ }\allowbreak \tw{tpllo}{om\ }\allowbreak \tw{tpllo}{skärmtiden\ }\allowbreak \tw{tpllo}{för\ }\allowbreak \tw{tpllo}{barn.} tack! \newline \textit{`just write a short summary of what Musk has said about screen time for children. thanks!'} \newline {\scriptsize \tplname{tplmid}{VERB DET ADJ NOUN ADP}{11} \enspace \tplname{tpllo}{VERB ADP NOUN ADP NOUN}{2}} \\
+\textsc{Nat} sv & hallå! kan du \tw{tplmid}{skriva\ }\allowbreak \tw{tplmid}{ett\ }\allowbreak \tw{tplmid}{kort\ }\allowbreak \tw{tplmid}{utkast\ }\allowbreak \tw{tplmid}{om} solen för en femåring? nåt enkelt och roligt. \newline \textit{`hello! can you write a short draft about the sun for a five-year-old? something simple and fun.'} \newline {\scriptsize \tplname{tplmid}{VERB DET ADJ NOUN ADP}{11}} \\
+\end{tabular}
+\caption{Syntactic templates in Swedish instructions, as in Figure~\ref{fig:templates}: one English source with its translated and localized versions (top) and native instructions with our glosses (bottom). The number is the share of the set's instructions that contain the template. The most frequent template occurs in 50\% of English, 51\% of translated and 54\% of localized instructions, but in only 11\% of native ones.}
+\label{fig:templates-sv}
+\end{figure}

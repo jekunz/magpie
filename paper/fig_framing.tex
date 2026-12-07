@@ -1,0 +1,42 @@
+% Conceptual figure for the formal framing (Section~\ref{sec:framework}). Include with \input{fig_framing}.
+% Needs in the preamble: \usepackage{tikz} and \usetikzlibrary{arrows.meta,shapes.geometric}
+% Positions are illustrative, not measured.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  >={Stealth[length=2mm]},
+  pt/.style={circle, draw=black!70, fill=#1, minimum size=7pt, inner sep=0pt},
+  note/.style={font=\scriptsize, text=black!60},
+]
+\definecolor{natc}{RGB}{96,150,214}
+\definecolor{trc}{RGB}{232,135,80}
+\definecolor{locc}{RGB}{88,170,125}
+
+% Axes
+\draw[->, thick, draw=black!70] (0,0) -- (5.8,0);
+\draw[->, thick, draw=black!70] (0,0) -- (0,4.1);
+\node[anchor=north, align=center] at (2.9,-0.1) {instruction mismatch: wrong requests\\[-2pt]{\scriptsize\itshape\color{black!60} measured via topics and entities (RQ2--4)}};
+\node[anchor=south, align=center, rotate=90] at (-0.1,2.05) {response mismatch: wrong answers\\[-2pt]{\scriptsize\itshape\color{black!60} not yet measured (RQ5)}};
+
+% Ideal data
+\node[star, star points=5, star point ratio=2.2, draw=black!80, fill=yellow!70, minimum size=10pt, inner sep=0pt] at (0.35,0.35) {};
+\node[anchor=west] at (0.5,0.35) {ideal $p^*_\ell$};
+
+% Native: close on instructions; responses depend on M's competence in l
+\node[pt=natc] (nh) at (1.2,1.2) {};
+\node[pt=natc] (nl) at (1.6,3.3) {};
+\node[anchor=west] at (1.35,1.2) {\textbf{Native}};
+\draw[->, dashed, draw=natc, thick, shorten >=3pt, shorten <=3pt] (nh) -- node[note, right, pos=0.55] {lower-resource $\ell$} (nl);
+
+% Translated and localized: English requests, English-quality answers
+\node[pt=trc] (tr) at (5.0,0.75) {};
+\node[anchor=north] at (5.0,0.6) {\textbf{Translated}};
+\node[note, anchor=west] at (5.12,0.75) {$\varepsilon_e{+}\tau_\ell$};
+\node[pt=locc] (loc) at (4.0,1.6) {};
+\node[anchor=south] at (4.0,1.72) {\textbf{Localized}};
+\draw[->, draw=locc, thick, shorten >=3pt, shorten <=3pt] (tr) -- node[note, left, pos=0.45] {$+\sigma_\ell$} (loc);
+\end{tikzpicture}
+\caption{The two ways a synthetic dataset can miss the ideal data $p^*_\ell$ (\S\ref{sec:framework}), with the expected positions of the three setups (illustrative, not measured). Native data asks the right kind of questions, but its answers depend on the model's competence in $\ell$, which drops for lower-resource languages. Translated data inherits the English requests, with English-quality answers plus translation errors $\tau_\ell$. Localization changes a few details of the requests and adds substitution errors $\sigma_\ell$.}
+\label{fig:framing}
+\end{figure}

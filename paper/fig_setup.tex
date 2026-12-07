@@ -1,0 +1,33 @@
+% Data generation setup. Include with \input{fig_setup}.
+% Needs in the preamble: \usepackage{tikz} and \usetikzlibrary{arrows.meta}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  >={Stealth[length=2mm]},
+  box/.style={draw=black!60, rounded corners=2pt, align=center, minimum height=0.8cm, text width=#1},
+  arr/.style={->, draw=black!70, thick},
+]
+\definecolor{natc}{RGB}{214,230,248}
+\definecolor{trc}{RGB}{251,224,206}
+\definecolor{locc}{RGB}{212,238,224}
+\definecolor{enc}{RGB}{235,235,235}
+
+\node[box=2.2cm, fill=natc] (gn)  at (0, 0)      {Magpie in $\ell$};
+\node[box=1.9cm, fill=natc] (nat) at (5.6, 0)    {\textbf{Native}};
+
+\node[box=2.2cm, fill=enc]  (ge)  at (0, -1.6)   {Magpie in English};
+\node[box=1.6cm, fill=trc]  (ts)  at (2.9, -1.1) {translate};
+\node[box=1.6cm, fill=locc] (tl)  at (2.9, -2.1) {translate \& localize};
+\node[box=1.9cm, fill=trc]  (tr)  at (5.6, -1.1) {\textbf{Translated}};
+\node[box=1.9cm, fill=locc] (loc) at (5.6, -2.1) {\textbf{Localized}};
+
+\draw[arr] (gn) -- (nat);
+\draw[arr] (ge.east) -- (ts.west);
+\draw[arr] (ge.east) -- (tl.west);
+\draw[arr] (ts) -- (tr);
+\draw[arr] (tl) -- (loc);
+\end{tikzpicture}
+\caption{Data generation, per target language $\ell$. Native data is generated directly in $\ell$ with Magpie; translated and localized data are translations of one English Magpie dataset. All steps use Gemma-3-27B, and every set is filtered to 20,000 pairs.}
+\label{fig:setup}
+\end{figure}

@@ -1,0 +1,22 @@
+% Syntactic templates (Shaib et al., 2024) in German instructions. Include with \input{fig_templates}.
+% Needs: \usepackage{array} and xcolor. Generated from analysis/pos_templates.py output (POS 5-grams, PUNCT/SYM removed).
+% Highlighted: one of the set's 100 most frequent POS 5-grams; shade = share of the set's instructions that contain it.
+\definecolor{tplhi}{RGB}{247,176,120}
+\definecolor{tplmid}{RGB}{252,220,150}
+\definecolor{tpllo}{RGB}{226,232,240}
+\providecommand{\tw}[2]{{\setlength{\fboxsep}{0.6pt}\colorbox{#1}{\strut #2}}}
+\providecommand{\tplname}[3]{{\setlength{\fboxsep}{1pt}\colorbox{#1}{\strut\texttt{#2}}~#3\%}}
+\begin{figure}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.8\linewidth}@{}}
+\textsc{En} & \tw{tplhi}{hey,\ }\allowbreak \tw{tplhi}{could\ }\allowbreak \tw{tplhi}{you\ }\allowbreak \tw{tplhi}{summarise\ }\allowbreak \tw{tplhi}{the} \tw{tpllo}{main\ }\allowbreak \tw{tpllo}{points\ }\allowbreak \tw{tpllo}{of\ }\allowbreak \tw{tpllo}{the\ }\allowbreak \tw{tpllo}{US} Supreme Court case \textit{Hazelwood School District v. Kuhlmeier} from 1988, but like, in a way a high school student could understand? \newline {\scriptsize \tplname{tplhi}{INTJ AUX PRON VERB DET}{50} \enspace \tplname{tpllo}{ADJ NOUN ADP DET PROPN}{8}} \\
+\textsc{Tr} de & Hallo, \tw{tplhi}{könntest\ }\allowbreak \tw{tplhi}{du\ }\allowbreak \tw{tplhi}{die\ }\allowbreak \tw{tplhi}{wichtigsten\ }\allowbreak \tw{tplhi}{Punkte} des US Supreme Court Falls \textit{Hazelwood School District v. Kuhlmeier} von 1988 zusammenfassen, aber so, wie es ein Highschool-Schüler verstehen könnte? \newline {\scriptsize \tplname{tplhi}{AUX PRON DET ADJ NOUN}{30}} \\
+\textsc{Loc} de & \tw{tplhi}{Hey,\ }\allowbreak \tw{tplhi}{könntest\ }\allowbreak \tw{tplhi}{du\ }\allowbreak \tw{tplhi}{mir\ }\allowbreak \tw{tplhi}{die} wichtigsten Punkte des Urteils des US \tw{tpllo}{Supreme\ }\allowbreak \tw{tpllo}{Court\ }\allowbreak \tw{tpllo}{im\ }\allowbreak \tw{tpllo}{Fall} \textit{Hazelwood School District v. Kuhlmeier} von 1988 zusammenfassen, aber so, dass es auch ein Schüler der Oberstufe versteht? \newline {\scriptsize \tplname{tplhi}{INTJ AUX PRON PRON DET}{39} \enspace \tplname{tpllo}{PROPN PROPN ADP DET NOUN}{3}} \\[4pt]
+\textsc{Nat} de & machst du \tw{tplmid}{mir\ }\allowbreak \tw{tplmid}{bitte\ }\allowbreak \tw{tplmid}{eine\ }\allowbreak \tw{tplmid}{kurze\ }\allowbreak \tw{tplmid}{zusammenfassung} des \tw{tplmid}{aktuellen\ }\allowbreak \tw{tplmid}{feuilletons\ }\allowbreak \tw{tplmid}{in\ }\allowbreak \tw{tplmid}{der\ }\allowbreak \tw{tplmid}{zeit}? \newline {\scriptsize \tplname{tplmid}{PRON ADV DET ADJ NOUN}{11} \enspace \tplname{tplmid}{ADJ NOUN ADP DET NOUN}{15}} \\
+\textsc{Nat} de & okay, \tw{tplmid}{kannst\ }\allowbreak \tw{tplmid}{du\ }\allowbreak \tw{tplmid}{mir\ }\allowbreak \tw{tplmid}{mal\ }\allowbreak \tw{tplmid}{die} \tw{tplmid}{wichtigsten\ }\allowbreak \tw{tplmid}{punkte\ }\allowbreak \tw{tplmid}{zur\ }\allowbreak \tw{tplmid}{entwaldung} \tw{tpllo}{im\ }\allowbreak \tw{tpllo}{Amazonasgebiet\ }\allowbreak \tw{tpllo}{zusammenfassen?\ }\allowbreak \tw{tpllo}{bin} \tw{tpllo}{grad\ }\allowbreak \tw{tpllo}{für\ }\allowbreak \tw{tpllo}{die\ }\allowbreak \tw{tpllo}{schule\ }\allowbreak \tw{tpllo}{dran.} thx! \newline {\scriptsize \tplname{tplmid}{AUX PRON PRON ADV DET}{12} \enspace \tplname{tplmid}{ADJ NOUN ADP DET NOUN}{15} \enspace \tplname{tpllo}{ADP DET NOUN VERB AUX}{4} \enspace \tplname{tpllo}{NOUN ADP DET NOUN ADV}{2}} \\
+\end{tabular}
+\caption{Syntactic templates \citep{shaib-etal-2024-detection} in German instructions: one English source with its translated and localized versions (top), and native instructions (bottom). Highlighted spans match one of the set's 100 most frequent part-of-speech 5-grams; the number is the share of the set's instructions that contain the template (\colorbox{tplhi}{$\geq$25\%}, \colorbox{tplmid}{10--25\%}, \colorbox{tpllo}{$<$10\%}). Translated and localized data inherit the English request frame (\textit{hey, could you \ldots}), which recurs in 30--50\% of instructions; the most frequent native templates occur in at most 15\%.}
+\label{fig:templates}
+\end{figure}

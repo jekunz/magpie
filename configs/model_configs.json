@@ -702,14 +702,14 @@
       105,
       1
     ],
-    "stop_tokens_assistant": [],
+    "stop_tokens_assistant": [
+      "model"
+    ],
     "pre_query_template": "<bos><|turn>user\n",
+    "mt_append_template": "<|turn>user\n",
     "pre_query_template_with_system_prompt": "<bos><|turn>system\nYou are a helpful assistant.<turn|>\n<|turn>user\n",
-    "system_prompt_prefix": "<bos><|turn>user\n",
-    "system_prompt_suffix": "\n\n",
-    "vllm_kwargs": {
-      "language_model_only": true
-    }
+    "system_prompt_prefix": "<bos><|turn>system\n",
+    "system_prompt_suffix": "<turn|>\n<|turn>user\n"
   },
   "google/gemma-3-27b-it": {
     "model_name": "google/gemma-3-27b-it",
@@ -773,96 +773,5 @@
     "pre_query_template_with_system_prompt": "<bos><start_of_turn>user\nYou are a helpful assistant.\n\n",
     "system_prompt_prefix": "<bos><start_of_turn>user\n",
     "system_prompt_suffix": "\n\n"
-  },
-  "mistralai/Ministral-3-14B-Instruct-2512": {
-    "model_name": "mistralai/Ministral-3-14B-Instruct-2512",
-    "stop_tokens": [
-      "</s>",
-      "[INST]",
-      "[/INST]"
-    ],
-    "stop_token_ids": [
-      2,
-      3,
-      4
-    ],
-    "stop_tokens_assistant": [],
-    "pre_query_template": "<s>[INST]",
-    "pre_query_template_with_system_prompt": "<s>[SYSTEM_PROMPT]You are a helpful assistant.[/SYSTEM_PROMPT][INST]",
-    "system_prompt_prefix": "<s>[SYSTEM_PROMPT]",
-    "system_prompt_suffix": "[/SYSTEM_PROMPT][INST]",
-    "response_template": "<s>[INST]{instruction}[/INST]",
-    "tokenize_prompts": true,
-    "vllm_kwargs": {
-      "tokenizer_mode": "mistral",
-      "config_format": "mistral",
-      "load_format": "mistral"
-    }
-  },
-  "mistralai/Ministral-3-14B-Instruct-2512-BF16": {
-    "model_name": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
-    "stop_tokens": [
-      "</s>",
-      "[INST]",
-      "[/INST]"
-    ],
-    "stop_token_ids": [
-      2,
-      3,
-      4
-    ],
-    "stop_tokens_assistant": [],
-    "pre_query_template": "<s>[INST]",
-    "pre_query_template_with_system_prompt": "<s>[SYSTEM_PROMPT]You are a helpful assistant.[/SYSTEM_PROMPT][INST]",
-    "system_prompt_prefix": "<s>[SYSTEM_PROMPT]",
-    "system_prompt_suffix": "[/SYSTEM_PROMPT][INST]",
-    "response_template": "<s>[INST]{instruction}[/INST]",
-    "tokenize_prompts": true,
-    "vllm_kwargs": {
-      "tokenizer_mode": "mistral",
-      "config_format": "mistral",
-      "load_format": "mistral"
-    }
-  },
-  "Qwen/Qwen3.8-27B": {
-    "model_name": "Qwen/Qwen3.8-27B",
-    "stop_tokens": [
-      "<|im_start|>",
-      "<|im_end|>",
-      "<|endoftext|>"
-    ],
-    "stop_token_ids": [
-      248045,
-      248046,
-      248044
-    ],
-    "stop_tokens_assistant": [],
-    "pre_query_template": "<|im_start|>user\n",
-    "pre_query_template_with_system_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n",
-    "system_prompt_prefix": "<|im_start|>system\n",
-    "system_prompt_suffix": "<|im_end|>\n<|im_start|>user\n",
-    "response_template": "<|im_start|>user\n{instruction}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
-    "tokenize_prompts": true,
-    "vllm_kwargs": {
-      "language_model_only": true
-    }
-  },
-  "utter-project/EuroLLM-22B-Instruct-2512": {
-    "model_name": "utter-project/EuroLLM-22B-Instruct-2512",
-    "stop_tokens": [
-      "<|im_start|>",
-      "<|im_end|>",
-      "</s>"
-    ],
-    "stop_token_ids": [
-      3,
-      4,
-      2
-    ],
-    "stop_tokens_assistant": [],
-    "pre_query_template": "<|im_start|>user\n",
-    "pre_query_template_with_system_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n",
-    "system_prompt_prefix": "<|im_start|>system\n",
-    "system_prompt_suffix": "<|im_end|>\n<|im_start|>user\n"
   }
 }

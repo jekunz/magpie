@@ -1,0 +1,21 @@
+% Page-1 figure: example instructions. Include with \input{fig_examples}.
+% Changed spans in the translations are in bold. Glosses are ours.
+\begin{figure}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l p{0.84\linewidth}@{}}
+\multicolumn{2}{@{}l}{\textbf{(a) One English source, translated and localized}} \\
+\textsc{En} & hey, can you find me some good hiking trails near \textbf{Seattle} that are dog-friendly and under \textbf{5 miles}? preferably with some good views! \\
+\textsc{Tr} sv & hej, kan du hitta några bra vandringsleder nära \textbf{Seattle} som är hundvänliga och under \textbf{5 miles}? helst med fin utsikt! \\
+\textsc{Loc} sv & Hej, kan du hitta några bra vandringsleder i närheten av \textbf{Stockholm} som är hundvänliga och under \textbf{8 kilometer}? Helst med fin utsikt! \\
+\textsc{Loc} de & Hallo, kannst du mir ein paar schöne Wanderwege in der Nähe von \textbf{Seattle} heraussuchen, die hundefreundlich und nicht länger als \textbf{8 Kilometer} sind? [\ldots] \\[4pt]
+\multicolumn{2}{@{}l}{\textbf{(b) Native instructions}} \\
+\textsc{Nat} sv & vad är den senaste räntebeslutet från riksbanken och vad betyder det för mig som har bolån? \newline \textit{`what is the Riksbank's latest interest-rate decision, and what does it mean for me as a mortgage holder?'} \\
+\textsc{Nat} it & scusa, mi potresti riassumere brevemente l'ultimo articolo di Repubblica sullo scandalo del Qatargate? grazie! \newline \textit{`sorry, could you briefly summarise Repubblica's latest article on the Qatargate scandal? thanks!'} \\
+\textsc{Nat} gl & ok, mira, fai un resumo da declaración do impacto ambiental do proxecto eólico de Campelo? non me podo crelo que teñan aprobado algo así\ldots \newline \textit{`ok, look, summarise the environmental impact statement of the Campelo wind farm project? I can't believe they approved something like that\ldots'} \\
+\textsc{Nat} de & bitte übersetz mal ``a sudden strong gust of wind blew my hat off'' ins Deutsche. \newline \textit{`please translate ``a sudden strong gust of wind blew my hat off'' into German.'} \\
+\end{tabular}
+\caption{Example instructions. (a) Localization adapts surface details, inconsistently across languages: the Swedish version moves the hike to Stockholm, the German one keeps Seattle. The task stays the English one. (b) Native instructions refer to local institutions, media and places, and include task types that are rare in English-derived data, such as translation requests (8.1\% of native German instructions vs.\ 0.4\% of translated ones).}
+\label{fig:examples}
+\end{figure}
