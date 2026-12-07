@@ -11,7 +11,7 @@
 #   sbatch -J sft_prelude_native run_sft.sh prelude native
 #   bash sft/submit_all.sh             # all 8 runs
 # Create the log directory first: mkdir -p /proj/dl4nlp/users/x_jenku/magpie/logs
-# Safe to resubmit: training resumes from the last checkpoint in the output directory.
+# No intermediate checkpoints: a job that stops early has to be rerun from the start.
 
 model=$1
 mix=$2

@@ -8,11 +8,11 @@ Neither base model has a chat template, so each gets a minimal one built from it
 and the loss is computed on the assistant turn only.
 
 Hyperparameters follow the Magpie SFT recipes (recipes/Llama-3.1-8B-Magpie-Align-SFT-v0.1): lr 2e-5, cosine schedule,
-10% warmup, 2 epochs, no weight decay; global batch 128 sequences, max. 4096 tokens.
+10% warmup, no weight decay; global batch 128 sequences, max. 4096 tokens; but 1 epoch instead of 2.
+No intermediate checkpoints: only the final model is saved, to <output_dir>/final.
 
 Usage (one node, 8 GPUs; see scripts/run_sft.sh):
   torchrun --nproc_per_node 8 exp/sft.py --model prelude --mix localized --output_dir models/prelude-localized
-Resumes from the last checkpoint in output_dir.
 """
 import argparse, json, shutil
 from pathlib import Path
@@ -22,7 +22,6 @@ from datasets import load_dataset
 from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file, save_file
 from transformers import AutoModelForCausalLM, AutoTokenizer
-from transformers.trainer_utils import get_last_checkpoint
 from trl import SFTConfig, SFTTrainer
 
 DATA = "jekunz/magpie-multilingual-ift-mixes"
@@ -86,7 +85,7 @@ def main():
     ap.add_argument("--output_dir", required=True)
     ap.add_argument("--deepspeed", default=str(Path(__file__).parent.parent / "configs" / "ds_zero2.json"))
     ap.add_argument("--lr", type=float, default=2e-5)
-    ap.add_argument("--epochs", type=float, default=2)
+    ap.add_argument("--epochs", type=float, default=1)
     ap.add_argument("--global_batch", type=int, default=128)
     ap.add_argument("--per_device_batch", type=int, default=2)
     ap.add_argument("--max_length", type=int, default=4096)
@@ -135,9 +134,7 @@ def main():
         gradient_checkpointing_kwargs={"use_reentrant": False},
         deepspeed=args.deepspeed or None,
         logging_steps=10,
-        save_strategy="steps",
-        save_steps=250,
-        save_total_limit=1,
+        save_strategy="no",
         report_to=args.report_to,
         run_name=Path(args.output_dir).name,
         seed=42,
@@ -145,10 +142,7 @@ def main():
     )
     trainer = SFTTrainer(model=model, args=config, train_dataset=ds, processing_class=tokenizer)
 
-    last = get_last_checkpoint(args.output_dir) if Path(args.output_dir).is_dir() else None
-    if last:
-        print("resuming from", last)
-    trainer.train(resume_from_checkpoint=last)
+    trainer.train()
 
     final = Path(args.output_dir) / "final"
     trainer.save_model(str(final))
@@ -158,8 +152,6 @@ def main():
         if args.model == "apertus":
             restore_apertus_encoders(spec["repo"], final)
         json.dump(vars(args), open(final / "sft_args.json", "w"), indent=1)
-        for ckpt in Path(args.output_dir).glob("checkpoint-*"):   # optimizer states are ~100 GB per checkpoint
-            shutil.rmtree(ckpt)
         print("saved", final)
 
 if __name__ == "__main__":
