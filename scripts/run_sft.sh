@@ -19,7 +19,7 @@ shift 2
 
 ENV=/proj/dl4nlp/users/x_jenku/envs/sft
 # Triton compiles small C helpers with gcc at runtime; NSC's gcc only works with a build environment loaded.
-# Load it before Mambaforge, and call the env's binaries by path, so the conda env does not depend on module order.
+# Load it before Mambaforge, and start the launcher with the env's python (torch.distributed.run = torchrun).
 module load buildenv-gcccuda/12.1.1-gcc12.3.0
 module load Mambaforge/23.3.1-1-hpc1-bdist
 conda activate "$ENV"
@@ -33,7 +33,7 @@ export OMP_NUM_THREADS=8
 # so hardcode the real path (same as run_magpie.sh).
 cd /proj/dl4nlp/users/x_jenku/magpie
 
-"$ENV/bin/torchrun" --standalone --nproc_per_node 8 exp/sft.py \
+"$ENV/bin/python" -m torch.distributed.run --standalone --nproc_per_node 8 exp/sft.py \
     --model "$model" --mix "$mix" \
     --output_dir "/proj/dl4nlp/users/x_jenku/magpie/models/${model}-${mix}" \
     "$@"
