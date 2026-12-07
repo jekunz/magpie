@@ -18,6 +18,8 @@ mix=$2
 shift 2
 
 module load Mambaforge/23.3.1-1-hpc1-bdist
+# Triton compiles small C helpers with gcc at runtime; NSC's gcc only works with a build environment loaded
+module load buildenv-gcccuda/12.1.1-gcc12.3.0
 conda activate /proj/dl4nlp/users/x_jenku/envs/sft
 
 export HF_HOME="/proj/dl4nlp/users/x_jenku/.huggingface_cache"
