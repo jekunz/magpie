@@ -15,7 +15,7 @@ conda create -y -p "$ENV" python=3.11
 conda activate "$ENV"
 
 pip install torch --index-url https://download.pytorch.org/whl/cu126
-pip install trl==1.19.0 deepspeed accelerate datasets safetensors sentencepiece wandb
+pip install trl==1.19.0 deepspeed accelerate datasets safetensors sentencepiece wandb sacrebleu
 pip install "transformers @ $TRANSFORMERS"
 pip check
 

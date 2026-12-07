@@ -3,7 +3,7 @@
 #SBATCH -J sft
 #SBATCH -C "fat"
 #SBATCH --gpus 8
-#SBATCH -t 1-00:00:00
+#SBATCH -t 0-10:00:00
 #SBATCH -o /proj/dl4nlp/users/x_jenku/magpie/logs/sft_%x_%j.out
 
 # Full fine-tuning on one SFT mix, one node with 8 A100 80GB (exp/sft.py).

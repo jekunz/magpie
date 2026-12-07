@@ -1,0 +1,39 @@
+% Fine-tuning and evaluation setup. Include with \input{sec_finetuning}, e.g. after the Analysis Setup section.
+% Bib entries still needed (keys are placeholders): prelude, apertus, trl, rajbhandari-etal-2020-zero,
+% jumelet-etal-2026-multiblimp, nllb-2022-flores, post-2018-call, papineni-etal-2002-bleu, popovic-2017-chrf.
+\section{Fine-tuning Setup}
+\label{sec:sft-setup}
+
+To test how the differences between the datasets affect models trained on them, we fine-tune two base models on multilingual mixtures of each condition and evaluate them on grammaticality judgements and translation.
+
+\paragraph{Training data.}
+We build four training sets of 120,000 pairs each (Table~\ref{tab:mixes}). Each contains 100,000 pairs from the 38 languages, 2,631 or 2,632 per language, plus the full English source (20,000 pairs). The non-English part is translated (\textsc{Tr}), localized (\textsc{Loc}), native (\textsc{Nat}), or half localized and half native within each language (\textsc{Mix}).
+
+Because all translated sets are translations of the same 20,000 English pairs, 100,000 translated pairs must contain each English pair about five times. We spread this repetition evenly: each English pair is used in five different languages, except where translations are truncated (19,803 pairs five times, 147 six times, 50 fewer than five times). \textsc{Tr} and \textsc{Loc} use the same language--source pairs, so they differ only in the translation prompt, and \textsc{Mix} is a subset of \textsc{Loc} and \textsc{Nat}. Pairs whose translation or localization was truncated are not used. Since native responses are shorter (\S\ref{sec:results}), \textsc{Nat} contains fewer tokens than \textsc{Tr} and \textsc{Loc} (e.g.\ 76M vs.\ 122M per epoch with the Prelude tokenizer).\todo{Recompute exact token counts per set and tokenizer.}
+
+\begin{table}[t]
+  \centering\small
+  \begin{tabular}{@{}l l r@{}}
+    \toprule
+    Set & Non-English part (38 languages) & Pairs \\
+    \midrule
+    \textsc{Tr}  & translated & 100k \\
+    \textsc{Loc} & localized & 100k \\
+    \textsc{Nat} & native & 100k \\
+    \textsc{Mix} & 50k localized + 50k native & 100k \\
+    \bottomrule
+  \end{tabular}
+  \caption{Fine-tuning sets. Every set also contains the full English source (20k pairs), so each has 120k pairs.}
+  \label{tab:mixes}
+\end{table}
+
+\paragraph{Models.}
+We fine-tune Prelude 9B \citep{prelude}, a dense model with the Qwen3 architecture trained by OpenEuroLLM on 35 mostly European languages, and Apertus 1.5 8B \citep{apertus}, a multilingual multimodal model of which we train only the language model and keep the image and audio encoders frozen. Both are base models.\todo{Prelude's language list does not include Russian, Belarusian, Faroese or Luxembourgish; check and mention.}
+
+\paragraph{Training.}
+All eight runs (2 models $\times$ 4 sets) use the same hyperparameters, following the Magpie SFT recipe \citep{xu2024magpiealignmentdatasynthesis} but with one epoch: full fine-tuning with learning rate $2 \times 10^{-5}$, cosine schedule with 10\% warm-up, no weight decay, a global batch of 128 sequences and a maximum length of 4,096 tokens (fewer than 0.1\% of the pairs are longer and are truncated). The loss is computed on the response only. Neither base model has a chat template, so we use a minimal one built from each model's own turn tokens (Gemma-style turn markers for Prelude, the Apertus user and assistant markers for Apertus), without a system prompt. We train with TRL \citep{trl} and DeepSpeed ZeRO-2 \citep{rajbhandari-etal-2020-zero} in bf16 on 8 A100 GPUs.
+
+\paragraph{Evaluation.}
+\textit{MultiBLiMP} \citep{jumelet-etal-2026-multiblimp} tests grammatical agreement with minimal pairs. As in its official evaluation, a pair counts as correct if the model assigns the grammatical sentence a higher summed log-probability than the ungrammatical one; we prepend a beginning-of-sequence token so that the first word is also scored. It covers 34 of our languages and English; Norwegian, Luxembourgish and Maltese are missing, and Croatian, Serbian, Bosnian and Montenegrin share one Serbo-Croatian set. We also evaluate the two base models, as a reference for how much fine-tuning changes grammaticality judgements.
+
+\textit{Translation} is evaluated on the FLORES+ devtest set \citep{nllb-2022-flores} (1,012 sentences) from English into each language and back, for the 37 languages it covers (all but Montenegrin). We prompt the model zero-shot with its chat template to translate the text and reply with the translation only, with the instruction either in English or in the non-English language of the pair, and decode greedily. The first non-empty line of the answer is taken as the translation. We report corpus-level BLEU \citep{papineni-etal-2002-bleu} and chrF++ \citep{popovic-2017-chrf}, computed with sacreBLEU \citep{post-2018-call} with default settings.\todo{Add sacreBLEU signatures.} The base models are not evaluated on translation, as they cannot follow chat prompts.
