@@ -17,10 +17,13 @@ model=$1
 mix=$2
 shift 2
 
-module load Mambaforge/23.3.1-1-hpc1-bdist
-# Triton compiles small C helpers with gcc at runtime; NSC's gcc only works with a build environment loaded
+ENV=/proj/dl4nlp/users/x_jenku/envs/sft
+# Triton compiles small C helpers with gcc at runtime; NSC's gcc only works with a build environment loaded.
+# Load it before Mambaforge, and call the env's binaries by path, so the conda env does not depend on module order.
 module load buildenv-gcccuda/12.1.1-gcc12.3.0
-conda activate /proj/dl4nlp/users/x_jenku/envs/sft
+module load Mambaforge/23.3.1-1-hpc1-bdist
+conda activate "$ENV"
+export PATH="$ENV/bin:$PATH"
 
 export HF_HOME="/proj/dl4nlp/users/x_jenku/.huggingface_cache"
 export TOKENIZERS_PARALLELISM=false
@@ -30,7 +33,7 @@ export OMP_NUM_THREADS=8
 # so hardcode the real path (same as run_magpie.sh).
 cd /proj/dl4nlp/users/x_jenku/magpie
 
-torchrun --standalone --nproc_per_node 8 exp/sft.py \
+"$ENV/bin/torchrun" --standalone --nproc_per_node 8 exp/sft.py \
     --model "$model" --mix "$mix" \
     --output_dir "/proj/dl4nlp/users/x_jenku/magpie/models/${model}-${mix}" \
     "$@"
