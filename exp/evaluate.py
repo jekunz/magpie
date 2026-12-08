@@ -81,8 +81,11 @@ def sentence_logprobs(model, tok, sents, batch_size):
             x[r, :len(ids[i])] = torch.tensor(ids[i])
             mask[r, :len(ids[i])] = 1
         x, mask = x.to(model.device), mask.to(model.device)
-        logits = model(input_ids=x, attention_mask=mask).logits[:, :-1].float()
-        lp = torch.log_softmax(logits, -1).gather(-1, x[:, 1:, None])[..., 0] * mask[:, 1:]
+        logits = model(input_ids=x, attention_mask=mask).logits[:, :-1]
+        # one row at a time in fp32: a full fp32 log-softmax over Prelude's 262k vocabulary runs out of memory
+        lp = torch.stack([torch.log_softmax(logits[r].float(), -1).gather(-1, x[r, 1:, None])[..., 0]
+                          for r in range(len(idx))]) * mask[:, 1:]
+        del logits
         for r, i in enumerate(idx):
             out[i] = (lp[r].sum().item(), int(mask[r, 1:].sum()))
     return out

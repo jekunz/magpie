@@ -1,8 +1,9 @@
 #!/bin/bash
 #SBATCH -A berzelius-2026-268
 #SBATCH -J eval
+#SBATCH -C "fat"
 #SBATCH --gpus 8
-#SBATCH -t 0-08:00:00
+#SBATCH -t 0-05:00:00
 #SBATCH -o /proj/dl4nlp/users/x_jenku/magpie/logs/eval_%x_%j.out
 
 # Evaluate one model on MultiBLiMP and FLORES+ (exp/evaluate.py), one node with 8 GPUs.
@@ -25,6 +26,7 @@ export PATH="$ENV/bin:$PATH"
 
 export HF_HOME="/proj/dl4nlp/users/x_jenku/.huggingface_cache"
 export TOKENIZERS_PARALLELISM=false
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 cd /proj/dl4nlp/users/x_jenku/magpie
 

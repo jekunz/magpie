@@ -2,8 +2,9 @@
 
   MultiBLiMP: accuracy (share of pairs with delta > 0, summed log-probabilities as in the official evaluation) and
               accuracy_mean (the same with per-token mean log-probabilities)
-  FLORES+:    corpus BLEU (sacreBLEU defaults, 13a tokenization) and chrF++ (sacreBLEU chrF, word_order=2), per
-              prompt setup (instruction in English or in the non-English language of the pair)
+  FLORES+:    translation re-extracted from the raw answer (extract: skips a preamble line such as "Translation:"),
+              corpus BLEU (sacreBLEU defaults, 13a tokenization) and chrF++ (sacreBLEU chrF, word_order=2), per prompt setup
+              (instruction in English or in the non-English language of the pair)
 
 Usage: python exp/eval_summary.py [eval_results]
 Writes <dir>/summary.csv (long format: model, task, prompt, lang, direction, metric, value) and prints the means.
@@ -13,6 +14,14 @@ from pathlib import Path
 
 import pandas as pd
 from sacrebleu.metrics import BLEU, CHRF
+
+def extract(raw):
+    '''Translation from a raw answer: the first non-empty line, skipping a preamble line ending in a colon
+    ("Týðingin er:", "Here is the translation:") when more lines follow.'''
+    lines = [l.strip() for l in raw.splitlines() if l.strip()]
+    if len(lines) > 1 and lines[0].endswith(":"):
+        lines = lines[1:]
+    return lines[0] if lines else ""
 
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "eval_results")
@@ -27,7 +36,7 @@ def main():
         for f in sorted((mdir / "flores").glob("*/*.jsonl")):
             src, tgt = f.stem.split("-")
             d = [json.loads(l) for l in open(f)]
-            hyps, refs = [x["hyp"] for x in d], [[x["ref"] for x in d]]
+            hyps, refs = [extract(x["raw"]) for x in d], [[x["ref"] for x in d]]
             lang, direction = (tgt, "en-xx") if src == "en" else (src, "xx-en")
             for metric, m in [("bleu", bleu), ("chrf++", chrf)]:
                 rows.append({"model": mdir.name, "task": "flores", "prompt": f.parent.name, "lang": lang,
