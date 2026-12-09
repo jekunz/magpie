@@ -25,7 +25,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from trl import SFTConfig, SFTTrainer
 
 DATA = "jekunz/magpie-multilingual-ift-mixes"
-MIXES = ["translated", "localized", "native", "mixed"]
+MIXES = ["translated", "localized", "native", "mixed", "trnat"]   # trnat: exp/make_trnat.py
 
 PRELUDE_TEMPLATE = (
     "{{ bos_token }}{% for m in messages %}"

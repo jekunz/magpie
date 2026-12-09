@@ -10,7 +10,7 @@ summarization; instruction accuracy for instruction following; cell-wise accurac
 EuroEval 18 hallucination and European-values tasks measure behaviour rather than ability and are left out. Only tasks
 with results are plotted. If a dataset was evaluated twice, the later record is used.
 
-Usage: python exp/plot_euroeval.py eval_results/euroeval/euroeval_benchmark_results.jsonl paper/figures
+Usage: python exp/plot_euroeval.py eval_results/euroeval/euroeval_benchmark_results.jsonl paper/figures [prelude|apertus]
 """
 import ast, json, sys
 from collections import defaultdict
@@ -38,7 +38,8 @@ CONDITIONS = [("translated", "Tr", "#2a78d6"), ("localized", "Loc", "#eb6834"), 
               ("mixed", "Mix", "#eda100")]
 LANG_NAMES = {"da": "Danish", "sv": "Swedish", "no": "Norwegian", "is": "Icelandic", "fo": "Faroese",
               "de": "German", "nl": "Dutch", "fr": "French", "it": "Italian", "es": "Spanish", "pt": "Portuguese",
-              "fi": "Finnish"}
+              "fi": "Finnish", "pl": "Polish", "et": "Estonian", "lv": "Latvian", "lt": "Lithuanian", "cs": "Czech",
+              "sk": "Slovak", "uk": "Ukrainian", "bg": "Bulgarian", "el": "Greek", "ro": "Romanian", "hu": "Hungarian"}
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 
 def model_key(model):
@@ -89,13 +90,14 @@ def common_datasets(scores, fam):
     sets = [{d for (f, c, d) in scores if f == fam and c == cond} for cond, _, _ in CONDITIONS]
     return set.intersection(*sets)
 
-def plot_tasks(scores, task, out):
-    fig, axes = plt.subplots(2, 1, figsize=(7.0, 3.9), sharex=True)
-    present = {task[d] for fam, _ in FAMILIES for d in common_datasets(scores, fam)}
+def plot_tasks(scores, task, out, families):
+    fig, axes = plt.subplots(len(families), 1, figsize=(7.0, 0.3 + 1.8 * len(families)), sharex=True, squeeze=False)
+    axes = axes[:, 0]
+    present = {task[d] for fam, _ in families for d in common_datasets(scores, fam)}
     groups = [t for t, _ in TASKS if t in present] + ["overall"]
     labels = [l for t, l in TASKS if t in present] + ["Overall"]
     n, width = len(CONDITIONS), 0.19
-    for ax, (fam, title) in zip(axes, FAMILIES):
+    for ax, (fam, title) in zip(axes, families):
         ds = common_datasets(scores, fam)
         for k, (cond, label, colour) in enumerate(CONDITIONS):
             vals = [mean(scores[(fam, cond, d)] for d in ds if g == "overall" or task[d] == g) for g in groups]
@@ -111,23 +113,26 @@ def plot_tasks(scores, task, out):
         ax.set_title(title, loc="left", fontsize=8.5, color=INK, pad=3)
     axes[-1].set_xticks(range(len(groups)), labels)
     axes[-1].tick_params(axis="x", length=0)
-    axes[0].legend(ncol=n, frameon=False, loc="upper right", bbox_to_anchor=(1.0, 1.22), handlelength=1.0,
+    axes[0].legend(ncol=n, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 1.02), handlelength=1.0,
                    columnspacing=1.2, fontsize=8)
     fig.tight_layout(h_pad=0.8)
     fig.savefig(out, bbox_inches="tight", dpi=200)
     plt.close(fig)
 
-def plot_langs(scores, lang, out):
+def plot_langs(scores, lang, out, families):
     '''Per language: mean score of Loc, Nat and Mix minus that of Tr (same datasets).'''
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0), sharey=True, sharex=True)
+    n_langs = len({lang[d] for fam, _ in families for d in common_datasets(scores, fam)})
+    fig, axes = plt.subplots(1, len(families), figsize=(3.6 * len(families), 0.6 + 0.2 * n_langs), sharey=True,
+                             sharex=True, squeeze=False)
+    axes = axes[0]
     compared = [c for c in CONDITIONS if c[0] != "translated"]
     langs = None
-    for ax, (fam, title) in zip(axes, FAMILIES):
+    for ax, (fam, title) in zip(axes, families):
         ds = common_datasets(scores, fam)
         per = {(cond, l): mean(scores[(fam, cond, d)] for d in ds if lang[d] == l)
                for cond, _, _ in CONDITIONS for l in {lang[d] for d in ds}}
         diff = {(c, l): per[(c, l)] - per[("translated", l)] for c, _, _ in compared for l in {l for _, l in per}}
-        if langs is None:   # order by Nat - Tr for Prelude, largest at the top
+        if langs is None:   # order by Nat - Tr for the first family, largest at the top
             langs = sorted({l for _, l in per}, key=lambda l: diff[("native", l)])
         ax.axvline(0, color=MUTED, linewidth=0.8, zorder=1)
         for k, (cond, label, colour) in enumerate(compared):
@@ -140,11 +145,11 @@ def plot_langs(scores, lang, out):
         ax.set_axisbelow(True)
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.tick_params(axis="y", length=0)
-        ax.set_xlabel("Difference from Tr (mean score over the language's datasets)")
+        ax.set_xlabel("Difference from Tr (mean score over\nthe language's datasets)")
         ax.set_title(title, loc="left", fontsize=8.5, color=INK, pad=3)
     axes[0].set_ylim(-0.6, len(langs) - 0.4)
     axes[0].set_yticks(range(len(langs)), [LANG_NAMES.get(l, l) for l in langs])
-    axes[1].legend(ncol=3, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 1.04), handletextpad=0.2,
+    axes[-1].legend(ncol=3, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 1.04), handletextpad=0.2,
                    columnspacing=1.2, fontsize=8)
     fig.tight_layout(w_pad=1.5)
     fig.savefig(out, bbox_inches="tight", dpi=200)
@@ -154,11 +159,14 @@ def main():
     scores, task, lang = load(sys.argv[1])
     out = Path(sys.argv[2] if len(sys.argv) > 2 else "paper/figures")
     out.mkdir(parents=True, exist_ok=True)
+    # optional third argument: one family only, e.g. apertus -> euroeval_tasks_apertus.pdf
+    families = [f for f in FAMILIES if len(sys.argv) < 4 or f[0] == sys.argv[3]]
+    tag = f"_{sys.argv[3]}" if len(sys.argv) > 3 else ""
     style()
     for suffix in ("pdf", "png"):
-        plot_tasks(scores, task, out / f"euroeval_tasks.{suffix}")
-        plot_langs(scores, lang, out / f"euroeval_langs.{suffix}")
-    print("wrote", out / "euroeval_tasks.pdf", out / "euroeval_langs.pdf")
+        plot_tasks(scores, task, out / f"euroeval_tasks{tag}.{suffix}", families)
+        plot_langs(scores, lang, out / f"euroeval_langs{tag}.{suffix}", families)
+    print("wrote", out / f"euroeval_tasks{tag}.pdf", out / f"euroeval_langs{tag}.pdf")
 
 if __name__ == "__main__":
     main()

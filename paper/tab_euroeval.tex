@@ -1,0 +1,25 @@
+% EuroEval 18 results of the fine-tuned models, mean main metric (x100) per task over the validation splits of
+% 202 datasets in 23 languages (hallucination and European-values tasks left out).
+% Generated from eval_results/euroeval/euroeval_benchmark_results.jsonl with the definitions in exp/plot_euroeval.py.
+% Needs: booktabs, multirow.
+\begin{table*}[t]
+  \centering\small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}ll ccccccccc c@{}}
+    \toprule
+    Model & Data & Sent. & Acc. & NER & RC & Know. & CSR & Sum. & IF & Logic & Overall \\
+    \midrule
+    \multirow{4}{*}{Prelude 9B}  & \textsc{Tr} & 59.6 & 23.9 & 51.3 & 68.6 & 41.1 & 27.0 & 32.0 & 44.6 & \textbf{54.9} & 44.0 \\
+                                 & \textsc{Loc} & 60.2 & 22.7 & 52.5 & \textbf{70.3} & 41.8 & 26.4 & 31.9 & 48.1 & \textbf{54.9} & 44.7 \\
+                                 & \textsc{Nat} & \textbf{61.5} & 31.0 & \textbf{54.7} & 67.0 & \textbf{42.2} & \textbf{27.4} & \textbf{32.4} & \textbf{54.0} & 54.0 & \textbf{46.7} \\
+                                 & \textsc{Mix} & 60.3 & \textbf{31.9} & 53.7 & 70.2 & 42.0 & 26.3 & 31.9 & 48.7 & 54.4 & 46.1 \\
+    \midrule
+    \multirow{4}{*}{Apertus 1.5 8B} & \textsc{Tr} & 59.9 & 25.8 & 46.7 & 66.5 & 36.4 & 11.3 & 30.3 & 50.4 & 50.9 & 41.4 \\
+                                 & \textsc{Loc} & 60.4 & 25.9 & 47.2 & 67.1 & \textbf{36.7} & 10.3 & 29.6 & 51.5 & \textbf{51.3} & 41.6 \\
+                                 & \textsc{Nat} & \textbf{60.9} & \textbf{30.2} & 47.6 & 65.9 & 36.3 & 11.4 & \textbf{32.2} & \textbf{56.1} & 50.7 & \textbf{42.9} \\
+                                 & \textsc{Mix} & 60.8 & \textbf{30.2} & \textbf{47.7} & \textbf{67.5} & 36.6 & \textbf{12.1} & 30.6 & 54.3 & \textbf{51.3} & \textbf{42.9} \\
+    \bottomrule
+  \end{tabular}
+  \caption{EuroEval results of the fine-tuned models: mean score per task and over all 202 datasets in 23 languages. Sent.: sentiment classification (MCC); Acc.: linguistic acceptability (MCC); NER: named-entity recognition (micro-F1 without MISC); RC: reading comprehension (F1); Know.: knowledge (MCC); CSR: common-sense reasoning (MCC); Sum.: summarization (chrF3++); IF: instruction following (instruction-level accuracy); Logic: logic puzzles (cell-wise accuracy). Bold marks the best fine-tuning data per model.}
+  \label{tab:euroeval}
+\end{table*}

@@ -7,7 +7,7 @@
 #SBATCH -o /proj/dl4nlp/users/x_jenku/magpie/logs/sft_%x_%j.out
 
 # Full fine-tuning on one SFT mix, one node with 8 A100 80GB (exp/sft.py).
-# Usage: sbatch -J sft_<model>_<mix> run_sft.sh <prelude|apertus> <translated|localized|native|mixed> [sft.py arguments]
+# Usage: sbatch -J sft_<model>_<mix> run_sft.sh <prelude|apertus> <translated|localized|native|mixed|trnat> [sft.py arguments]
 #   sbatch -J sft_prelude_native run_sft.sh prelude native
 #   bash sft/submit_all.sh             # all 8 runs
 # Create the log directory first: mkdir -p /proj/dl4nlp/users/x_jenku/magpie/logs
