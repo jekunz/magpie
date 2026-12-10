@@ -16,7 +16,6 @@ module load Mambaforge/23.3.1-1-hpc1-bdist
 conda activate /proj/dl4nlp/users/x_jenku/magpie/magpie
 
 export HF_HOME="/proj/dl4nlp/users/x_jenku/.huggingface_cache"
-export HF_HUB_OFFLINE=1
 # See run_magpie_basic.sh: no working C compiler on the nodes.
 export TORCHDYNAMO_SUPPRESS_ERRORS=1
 

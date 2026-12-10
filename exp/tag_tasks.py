@@ -10,7 +10,8 @@
             if it still fails, the topic is None. This catches labels in other scripts or with diacritics, not labels
             in another language written in plain Latin letters, so check the frequent labels in the summary.
 
-Every distinct instruction of the sets (the English source included) is tagged, in its own language; the prompts are in
+The sets are read from data_sft/mixes, or from the Hub (jekunz/magpie-multilingual-ift-mixes) where there is no
+local file. Every distinct instruction of the sets (the English source included) is tagged, in its own language; the prompts are in
 English. Magpie tags with Llama-3-8B-Instruct; since most instructions here are not English, the default tagger is
 gemma-3-27b-it, the model that generated the native data. Greedy decoding, the answer prefilled with "{" and cut at the
 first "}", as in unitag.py.
@@ -32,6 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from str_utils import input_classification
 
+HUB = "jekunz/magpie-multilingual-ift-mixes"   # the SFT sets, used if there is no local copy
 SETS = ["translated", "localized", "native", "mixed", "trnat"]
 TAGS = ["Information seeking", "Reasoning", "Planning", "Editing", "Coding & Debugging", "Math", "Role playing",
         "Data analysis", "Creative writing", "Advice seeking", "Brainstorming", "Others"]
@@ -73,13 +75,20 @@ def key(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()
 
 def read_sets(mix_dir):
-    '''{set: rows} of the SFT sets that exist.'''
+    '''{set: rows} of the SFT sets that exist: <mix_dir>/<set>.jsonl, else the set on the Hub (as in sft.py).'''
+    from datasets import get_dataset_config_names, load_dataset
+    hub = set(get_dataset_config_names(HUB))
     out = {}
     for s in SETS:
         p = mix_dir / f"{s}.jsonl"
         if p.exists():
             with open(p, encoding="utf-8") as f:
                 out[s] = [json.loads(l) for l in f if l.strip()]
+        elif s in hub:
+            out[s] = list(load_dataset(HUB, s, split="train"))
+    if not out:
+        sys.exit(f"no SFT sets found in {mix_dir} or {HUB}")
+    print("sets:", {s: f"{len(r)} ({'local' if (mix_dir / f'{s}.jsonl').exists() else 'hub'})" for s, r in out.items()})
     return out
 
 def parse_category(text):
@@ -110,7 +119,6 @@ def tag(args):
     from vllm import LLM, SamplingParams
     template, parse, field = MISSIONS[args.mission]
     sets = read_sets(args.mix_dir)
-    print("sets:", {s: len(r) for s, r in sets.items()})
     texts = {}
     for rows in sets.values():
         for r in rows:
